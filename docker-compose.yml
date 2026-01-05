@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: studible-postgres
+    environment:
+      POSTGRES_USER: studible_user
+      POSTGRES_PASSWORD: studible_password
+      POSTGRES_DB: studible
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studible_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - studible-network
+
+  minio:
+    image: minio/minio:latest
+    container_name: studible-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    ports:
+      - "9000:9000"  # API
+      - "9001:9001"  # Console
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - studible-network
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: studible-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        sleep 5 &&
+        mc alias set myminio http://minio:9000 minioadmin minioadmin123 &&
+        mc mb myminio/books-pdfs --ignore-existing &&
+        mc mb myminio/podcasts-audios --ignore-existing &&
+        mc anonymous set download myminio/books-pdfs &&
+        mc anonymous set download myminio/podcasts-audios &&
+        echo 'Buckets created successfully'
+    networks:
+      - studible-network
+
+volumes:
+  postgres_data:
+  minio_data:
+
+networks:
+  studible-network:
+    driver: bridge
+
