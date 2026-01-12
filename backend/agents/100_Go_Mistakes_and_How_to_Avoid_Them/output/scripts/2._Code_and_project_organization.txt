@@ -1,0 +1,179 @@
+================================================================================
+ROTEIRO DE PODCAST
+================================================================================
+
+Livro: 100_Go_Mistakes_and_How_to_Avoid_Them
+Capítulo: _Code_and_project_organization
+Data de geração: 09/01/2026 11:54:05
+
+================================================================================
+
+Curioso: Olá a todos e bem-vindos de volta ao nosso podcast! Hoje estamos mergulhando fundo na organização de código, um tópico que sempre me dá um nó na cabeça. Estamos falando do livro "100_Go_Mistakes_and_How_to_Avoid_Them", e este é um capítulo crucial sobre como estruturar nosso código Go de forma limpa.
+
+Especialista: Exatamente, Liah. Este capítulo, "Code and project organization", é onde a borracha encontra a estrada, digamos assim. Depois de vermos alguns erros mais focados em sintaxe ou tipos, agora vamos falar sobre como o projeto inteiro se encaixa.
+
+Curioso: Isso é ótimo, porque eu sempre sinto que estou jogando peças de LEGO sem o manual de instruções. Qual é a grande questão que este capítulo tenta responder para nós, desenvolvedores iniciantes?
+
+Especialista: A questão central é: como organizamos uma base de código Go de maneira idiomática, mantendo-a limpa e fácil de manter, evitando armadilhas comuns de estrutura e abstração?
+
+Curioso: Armadilhas, adoro armadilhas! [laughing] Eu já caí em algumas. Para começar, o capítulo fala sobre algo chamado "Variável shadowing". Isso soa como se eu estivesse escondendo uma variável de propósito, tipo um truque de mágica.
+
+Especialista: [short pause] Não exatamente um truque de mágica, mas pode ter efeitos colaterais indesejados. Variável shadowing, ou sombreamento de variável, acontece quando você declara uma variável em um escopo interno usando o mesmo nome de uma variável que já existe no escopo externo.
+
+Curioso: Ah, entendi! Tipo, eu tenho um `client` lá fora, e dentro de um `if`, eu faço `client, err := createClientWithTracing()`. Eu pensei que estava configurando o `client` de fora, mas na verdade eu criei um novo `client` só para aquele bloco `if`.
+
+Especialista: Exatamente. O operador `:=` cria uma nova variável naquele escopo interno. O `client` externo, que você declarou com `var client *http.Client`, permanece inalterado, ou seja, continua sendo `nil` no exemplo que o livro mostra.
+
+Curioso: Nossa, isso é perigoso! O código compila, mas o resultado final é que eu estou usando uma variável nula. [uhm] Então, para consertar isso, o livro sugere duas opções, certo? Uma é usar uma variável temporária, tipo `c`, e depois atribuir `client = c`.
+
+Especialista: Isso. A primeira opção é usar uma variável temporária, como `c`, dentro do bloco e depois atribuir explicitamente ao `client` externo. A segunda opção, que o livro aponta como potencialmente mais fácil de ler, é usar o operador de atribuição simples (`=`) dentro do bloco, mas isso exige que você declare a variável de erro separadamente antes do `if/else`.
+
+Curioso: Deixa eu ver se entendi direito a segunda opção. Se eu usar só o `=`, eu estou dizendo: "Ei, eu já declarei `client` lá em cima, agora só me atualiza ele com o novo valor e o novo erro". E aí eu posso centralizar o tratamento de erro fora do `if/else`.
+
+Especialista: Perfeito. A segunda opção permite que você use o operador de atribuição simples (`=`) e, como você notou, facilita a consolidação do tratamento de erro, pois a atribuição é feita diretamente na variável externa.
+
+Curioso: Certo. E sobre forçar a regra de não sombrear? O livro diz que é gosto pessoal, mas que devemos ter cautela.
+
+Especialista: Sim. Embora seja conveniente às vezes reutilizar nomes como `err`, o risco de atribuir um valor a uma variável que você não esperava que fosse atualizada é real. É um ponto de atenção.
+
+Curioso: Ok, sombreamento resolvido. Próximo item: "Abuso de código aninhado". Eu sou culpado disso, Jorge. Eu adoro meus blocos `if/else` aninhados, parecem caixas chinesas.
+
+Especialista: [laughing] As caixas chinesas são confortáveis, mas elas destroem o nosso "mental model de código". O livro define isso como a representação interna que mantemos do comportamento do sistema.
+
+Curioso: Então, se o código está muito aninhado, meu cérebro tem que fazer um esforço cognitivo enorme para rastrear todos os caminhos possíveis, certo? Tipo, se eu tenho um `if` dentro de um `else` dentro de um `if`...
+
+Especialista: Exato. O livro usa um exemplo de uma função `join` com múltiplos `if/else` aninhados para checar strings vazias e limites de tamanho. A complexidade visual e mental aumenta drasticamente.
+
+Curioso: Lembro desse exemplo! A versão aninhada era um pesadelo. Mas a versão reescrita, que usa retornos antecipados, era muito mais clara. O que o livro diz que devemos fazer para alinhar o "happy path"?
+
+Especialista: O conceito chave é: alinhar o "happy path" à esquerda. Isso significa que o fluxo de execução esperado deve ser visível rapidamente, escaneando uma única coluna. Você retorna o mais cedo possível para os casos de erro ou borda.
+
+Curioso: Então, se um `if` já retorna, eu simplesmente omito o `else`. Isso achata o código e deixa o fluxo principal mais à vista.
+
+Especialista: Isso mesmo. E se a condição for um "non-happy path", como verificar se uma string está vazia, você inverte a condição para que o caminho feliz fique à esquerda. Se `s != ""` é o feliz, mas você escreve o `else` para o caso `s == ""`, você inverte para começar com `if s == "" { return error }`.
+
+Curioso: Entendi. Reduzir o aninhamento e alinhar o fluxo principal à esquerda. Isso faz muito sentido para a legibilidade. Mudando de assunto, vamos falar sobre as famosas `init functions`. Eu sempre as vejo, mas nunca sei se devo usá-las ou não.
+
+Especialista: As `init functions` são executadas quando um pacote é inicializado, antes de `main`. Elas são úteis para inicializar o estado estático, mas o livro alerta sobre o mau uso, especialmente no gerenciamento de erros.
+
+Curioso: Certo. Elas não aceitam argumentos nem retornam nada. E o livro mostra que se você tem dependências entre pacotes, a ordem de execução é garantida: o pacote dependente executa o `init` dele depois do `init` do pacote que ele importa.
+
+Especialista: Sim, e atenção: se você tiver múltiplos `init` no mesmo pacote, a ordem é alfabética dos arquivos fonte. O livro alerta que confiar nessa ordem é perigoso, pois renomear um arquivo muda a ordem de execução.
+
+Curioso: Que loucura! [sigh] Mas o ponto principal de alerta é quando usamos `init` para coisas que podem falhar, como abrir uma conexão de banco de dados e atribuir a uma variável global.
+
+Especialista: Exatamente. O primeiro grande problema é o **Gerenciamento de erros em init functions**. Como elas não retornam erro, a única forma de sinalizar falha é com `panic`, forçando a parada da aplicação. Isso tira do consumidor a chance de implementar retentativas ou lógicas de fallback.
+
+Curioso: E o segundo problema que o livro cita é a **Testabilidade com init functions**. Se eu tenho um `db` global sendo inicializado no `init`, como eu testo uma função que não precisa desse DB, mas que está no mesmo arquivo? O `init` roda antes do teste!
+
+Especialista: Isso mesmo. E o terceiro ponto é que isso força o uso de **Variáveis globais em inicialização**. E variáveis globais, como sabemos, complicam o isolamento dos testes e permitem que qualquer função as altere.
+
+Curioso: Então, a recomendação é: se a inicialização pode falhar ou precisa de lógica de erro, use uma função comum, tipo `createClient(dsn string) (*sql.DB, error)`, e deixe o `main` ou quem chama decidir o que fazer com o erro.
+
+Especialista: Exato. A exceção citada é quando a inicialização é estática e não pode falhar, como configurar rotas HTTP iniciais, onde o `init` é aceitável.
+
+Curioso: Falando em estado e acesso, o capítulo pula para **Getters e setters**. Eu venho de linguagens onde isso é lei, mas em Go, o livro diz que não é obrigatório e nem idiomático usar sempre.
+
+Especialista: Correto. O padrão Go Standard Library, como no `time.Timer`, mostra que campos exportados são acessíveis diretamente. O uso de getters/setters só se justifica se você precisa encapsular um comportamento adicional, como validação, ou proteger acesso concorrente com um mutex.
+
+Curioso: E se eu decidir usar, a nomenclatura é importante, né? Não é `GetBalance`, é só `Balance()`. E o setter é `SetBalance(value)`.
+
+Especialista: Sim, a nomenclatura deve ser pragmática. Se o getter não adiciona lógica, use o nome do campo diretamente. Se você precisa de encapsulamento, use a convenção de nomeação sem o prefixo `Get`.
+
+Curioso: Ok, pragmatismo sobre dogma. Isso me leva ao próximo ponto, que é o oposto: **Interface pollution**. Eu imagino que seja quando criamos interfaces demais, só porque podemos.
+
+Especialista: Exatamente. É sobre sobrecarregar o código com abstrações desnecessárias. O livro lembra que interfaces em Go são satisfeitas implicitamente, o que é poderoso, mas nos leva a criar abstrações que não foram "descobertas", mas sim "criadas" prematuramente.
+
+Curioso: O livro usa `io.Reader` e `io.Writer` como exemplos de interfaces boas, porque são bem granulares. E a regra de ouro que Rob Pike menciona é: "Quanto maior a interface, mais fraca a abstração".
+
+Especialista: Isso aponta para a **Granularidade de interfaces**. Interfaces pequenas, como `Reader` e `Writer`, são mais reutilizáveis. Você pode compor elas, como no `io.ReadWriter`.
+
+Curioso: Então, se eu estou criando uma interface, eu devo focar em um **Uso de interfaces para comportamento comum**, ou para **Desacoplamento** (o Liskov Substitution Principle), ou para **Restringir comportamento**?
+
+Especialista: Essas são as três razões principais citadas. Desacoplamento é ótimo para testes, permitindo mocks. Restringir comportamento é interessante, como injetar um `intConfigGetter` que só tem o `Get()`, forçando o código a ser somente leitura.
+
+Curioso: Deixa eu ver se entendi o desacoplamento. Se eu tenho um `CustomerService` que depende de `mysql.Store`, eu não consigo testar sem um MySQL rodando. Mas se eu crio uma interface `customerStorer` e injeto ela, eu posso injetar um mock para testes unitários.
+
+Especialista: Exato. Você desacopla o serviço da implementação concreta. E isso nos leva ao ponto de que as abstrações devem ser **descobertas, não criadas**. Não crie uma interface esperando que ela seja útil no futuro.
+
+Curioso: Isso é difícil para quem vem de Java/C#! A gente quer criar a interface logo. E aí o capítulo fala sobre onde essa interface deve viver: **Interfaces no lado do produtor vs. consumidor**.
+
+Especialista: Essa é uma distinção crucial em Go. O erro comum é criar a interface no lado do produtor (no mesmo pacote da implementação concreta). O ideal, na maioria dos casos, é que a interface viva no lado do consumidor.
+
+Curioso: Por quê? Porque o consumidor é quem decide qual abstração ele precisa. Se o consumidor só precisa de um método, ele cria uma interface pequena, respeitando o **Interface Segregation Principle**.
+
+Especialista: Exatamente. O produtor deve expor a implementação concreta, e o consumidor define a abstração que melhor se adapta às suas necessidades. O produtor não deve forçar uma abstração genérica demais.
+
+Curioso: A exceção citada é quando a abstração é tão fundamental que é usada em toda a biblioteca padrão, como o pacote `encoding`. Mas, em geral, é no consumidor. E isso se conecta com o próximo ponto: **Retorno de interfaces vs. implementações concretas**.
+
+Especialista: Sim. O livro recomenda seguir a Lei de Postel: seja conservador ao retornar e liberal ao aceitar. Em Go, isso significa **retornar structs concretas** e **aceitar interfaces** quando possível.
+
+Curioso: Se eu retorno uma interface, eu crio uma dependência cíclica ou forço todos os clientes a usarem aquela abstração específica, mesmo que eles quisessem usar a struct diretamente.
+
+Especialista: Isso restringe a flexibilidade. Se o cliente quiser usar a struct diretamente, ele não pode, a menos que você retorne a implementação concreta. A exceção óbvia é o tipo `error`, que é uma interface.
+
+Curioso: Falando em aceitar qualquer coisa, chegamos ao tipo `any`, ou `interface{}`. O livro diz que ele "não diz nada" e é uma supergeneralização.
+
+Especialista: O tipo `any` é útil para casos como `json.Marshal` ou parâmetros de consulta SQL, onde você genuinamente precisa aceitar ou retornar qualquer tipo. Mas usá-lo em assinaturas de métodos como `Get(id string) (any, error)` destrói a expressividade e a segurança de tipo em tempo de compilação.
+
+Curioso: Então, em vez de ter um `Store.Get(any)` e `Store.Set(any)`, eu deveria ter `GetContract(id)` e `GetCustomer(id)`, mesmo que isso gere um pouco de duplicação de código, porque a **Expressividade de assinaturas de função** é mais importante.
+
+Especialista: Isso mesmo. A clareza da assinatura compensa a pequena duplicação, e o cliente pode criar sua própria interface se precisar de abstração.
+
+Curioso: Agora, a parte que eu estava ansioso para ver: **Genéricos e parâmetros de tipo**. Com o Go 1.18, isso mudou tudo, mas o livro alerta para não usarmos prematuramente.
+
+Especialista: Correto. Genéricos são ótimos para evitar duplicação de código (boilerplate) em estruturas de dados ou funções que trabalham com fatias, mapas ou canais de tipos diferentes.
+
+Curioso: O exemplo do `getKeys` para mapas é perfeito. Sem genéricos, eu usava `any` e fazia um `switch` em tempo de execução. Com genéricos, eu defino parâmetros de tipo, como `K comparable, V any`.
+
+Especialista: E a parte crucial é o **Constraints (restrições de tipo)**. Você não pode usar qualquer tipo como chave de mapa, então você restringe `K` a ser `comparable`. Se você quiser algo mais específico, como só `int` ou `string`, você cria um constraint customizado.
+
+Curioso: E a diferença entre `~int` e `int` no constraint? O `~int` pega o tipo subjacente, então se eu crio um `type customInt int`, o `~int` aceita, mas o `int` puro não aceitaria se `customInt` não implementasse um método específico.
+
+Especialista: Exatamente. O til (`~`) significa "qualquer tipo cujo tipo subjacente seja este". Isso é importante para tipos definidos pelo usuário que se comportam como os tipos básicos.
+
+Curioso: O livro também menciona que genéricos podem ser usados em estruturas de dados, como um `Node[T any]`, mas não podem ser usados em argumentos de método, só no receptor ou na função.
+
+Especialista: Isso. O receptor precisa ser o tipo genérico, como `(n *Node[T])`. Se você não tem um caso claro de boilerplate que precisa ser fatorado, evite genéricos, pois eles são outra forma de abstração que pode poluir.
+
+Curioso: Falando em composição de tipos, o próximo ponto é **Type embedding (incorporação de tipos)**. Eu vejo isso muito com `sync.Mutex`.
+
+Especialista: Embedding é conveniente para promover campos e métodos, evitando o código de encaminhamento. O exemplo do `Logger` que incorpora `io.WriteCloser` é ótimo, pois ele ganha os métodos `Write` e `Close` sem reescrevê-los.
+
+Curioso: Mas o perigo é quando promovemos algo que deveria ser privado, como o `sync.Mutex` em um `InMem` exportado. Aí o cliente pode chamar `m.Lock()` diretamente, o que é um desastre de encapsulamento.
+
+Especialista: Exato. O embedding é composição, não herança. Se você não quer que um campo ou método seja acessível externamente, não o incorpore em um tipo exportado.
+
+Curioso: Isso me leva a como lidar com configurações opcionais, que é onde o **Padrão Functional Options (opções funcionais)** brilha.
+
+Especialista: O Functional Options Pattern é a forma idiomática em Go para lidar com construtores com muitos parâmetros opcionais, superando o `Config struct` (que falha em distinguir zero value de opção não fornecida) e o `Builder pattern` (que é mais verboso).
+
+Curioso: No Functional Options, eu defino um tipo `Option` que é uma função que modifica um struct de opções interno e não exportado. E o construtor aceita essas opções como argumentos variádicos.
+
+Especialista: Isso permite que o cliente chame `NewServer("addr", WithPort(8080))` sem precisar passar um struct vazio ou ponteiros para valores opcionais. É limpo e extensível.
+
+Curioso: Ótimo. Agora, vamos para a organização física do projeto. O capítulo fala sobre o **Estrutura de projeto (project-layout)**.
+
+Especialista: O `project-layout` é uma convenção que surgiu, com diretórios como `/cmd`, `/internal` e `/pkg`. O ponto principal não é seguir cegamente, mas sim **concordar com um layout** para manter a consistência na sua equipe.
+
+Curioso: E sobre a organização dos pacotes em si? O livro menciona que devemos evitar **Pacotes utilitários (utils, common, base)**.
+
+Especialista: Sim, nomes como `util` são sem sentido. Se você tem um conjunto de funções para manipular um `StringSet`, crie um pacote chamado `stringset` e torne as funções métodos desse tipo, se possível. O nome do pacote deve descrever o que ele fornece, não o que ele contém.
+
+Curioso: Isso é um tapa na cara de quem adora um pacote `common`! [laughing] E se eu tiver um pacote chamado `redis` e criar uma variável também chamada `redis`? Isso gera **Colisões de nomes de pacotes e variáveis**.
+
+Especialista: É permitido, mas confuso. Se você tem `redis := redis.NewClient()`, o pacote `redis` fica inacessível dentro daquele escopo. A solução mais simples é renomear a variável, ou usar um alias de importação, tipo `import redisapi "mylib/redis"`.
+
+Curioso: E para fechar a organização, a **Documentação de elementos exportados** é obrigatória. Comentários devem começar com o nome do elemento e ser frases completas.
+
+Especialista: Sim. E o livro enfatiza que a documentação deve explicar o *propósito*, não a *implementação*. E se você não tem certeza se deve exportar algo, não exporte.
+
+Curioso: E por último, mas não menos importante, a ferramenta: **Uso de linters e formatters**.
+
+Especialista: Linters como `vet` e ferramentas como `shadow` ajudam a pegar erros sutis, como o sombreamento de variáveis que discutimos no início. Formatação com `gofmt` e `goimports` garante consistência.
+
+Curioso: Uau, Jorge, cobrimos muita coisa sobre como não bagunçar nosso código! Desde o sombreamento acidental até a estrutura de diretórios.
+
+Especialista: Foi um capítulo denso sobre boas práticas de engenharia de software aplicadas ao Go. A mensagem final é sempre a mesma: evite abstrações prematuras, seja explícito em suas assinaturas e mantenha a consistência na organização.
+
+Curioso: Excelente síntese! Pessoal, espero que tenham gostado desta viagem pela organização de código em Go. No nosso próximo episódio, vamos continuar a jornada pelo livro "100_Go_Mistakes_and_How_to_Avoid_Them" e mergulhar no próximo capítulo! Até lá!

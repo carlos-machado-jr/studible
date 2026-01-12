@@ -1,0 +1,195 @@
+================================================================================
+ROTEIRO DE PODCAST
+================================================================================
+
+Livro: AI_Engineering_Building_and_Deploying_AI_Systems
+Capítulo: _The_AI_Engineering_Lifecycle
+Data de geração: 12/01/2026 16:23:10
+
+================================================================================
+
+Curioso: Olá, pessoal! Sejam muito bem-vindos ao nosso podcast. Eu sou a Liah, a curiosa aqui da dupla, e hoje a gente vai mergulhar de cabeça em um assunto que está dominando todas as conversas, mas que, tecnicamente, ainda parece um bicho de sete cabeças para muita gente.
+
+Especialista: Olá, Liah. É um prazer estar aqui para desmistificar essa área.
+
+Curioso: Prazer é meu, Jorge! E olha, para quem está nos ouvindo pela primeira vez, este é o nosso podcast sobre como construir sistemas de IA de verdade, e estamos começando a analisar o livro *AI_Engineering_Building_and_Deploying_AI_Systems*.
+
+Especialista: Exato. E como este é o nosso primeiro episódio sobre o livro, estamos focando no Capítulo 1, que se chama “Introdução ao Construção de Aplicações de IA com Modelos de Fundação”.
+
+Curioso: Isso mesmo! O capítulo de introdução. A grande questão que guia toda a nossa série, e que este capítulo começa a responder, é: Como transformamos o hype da IA generativa em aplicações robustas e úteis no mundo real?
+
+Especialista: Uma excelente pergunta para começar. O capítulo 1 estabelece o palco, explicando o que mudou fundamentalmente no cenário de IA para que a Engenharia de IA se tornasse essa disciplina emergente.
+
+Curioso: E a palavra-chave que o autor usa logo de cara para descrever a IA pós-2020 é “escala”. Eu imagino que isso signifique que os modelos ficaram gigantescos, certo?
+
+Especialista: [short pause] Sim, a escala é o ponto central. Estamos falando de modelos que consomem uma quantidade significativa de recursos, tanto em termos de eletricidade quanto de dados de treinamento. Isso gerou duas consequências principais que moldam o cenário atual.
+
+Curioso: A primeira consequência que eu anotei aqui é que eles ficaram mais poderosos, o que é ótimo para as aplicações. Mas a segunda... essa me preocupa um pouco. É que só poucas organizações conseguem pagar para treinar esses modelos gigantescos.
+
+Especialista: Correto. E essa barreira de custo e talento para treinar modelos levou diretamente ao surgimento do conceito de *model as a service*.
+
+Curioso: Ah, *model as a service*! Tipo, eu não preciso construir meu próprio foguete, eu só pago para usar o foguete da SpaceX?
+
+Especialista: É uma analogia razoável. Significa que modelos desenvolvidos por essas poucas organizações com recursos são disponibilizados para outros usarem via API, sem que você precise do investimento inicial massivo para construir o modelo do zero.
+
+Curioso: Então, se o custo de construir caiu, mas a demanda por aplicações de IA subiu, isso nos leva diretamente ao que o capítulo chama de *AI engineering*.
+
+Especialista: Exatamente. O livro define *AI engineering* como o processo de construir aplicações em cima desses modelos já existentes e prontamente disponíveis. É a disciplina que está crescendo mais rápido, justamente por causa dessa democratização do acesso ao poder computacional dos modelos.
+
+Curioso: Mas espera aí, Jorge. Construir aplicações com ML não é novo, né? A gente já tinha recomendação de produtos e detecção de fraude. Qual é a diferença fundamental entre o que era *ML engineering* e o que é *AI engineering* agora?
+
+Especialista: A diferença crucial reside no ponto de partida. O *ML engineering* tradicional frequentemente envolvia desenvolver o modelo do zero para uma tarefa específica. Com os *foundation models*, a *AI engineering* foca em *levar vantagem* de modelos pré-treinados e generalistas.
+
+Curioso: Entendi. Então, o foco mudou de “como eu crio o cérebro” para “como eu uso esse cérebro superpoderoso que já existe para resolver meu problema específico”.
+
+Especialista: [nodding] Isso resume bem a mudança de paradigma que o capítulo descreve.
+
+Curioso: Certo. Agora, para entender esse cérebro, o capítulo começa a falar sobre a origem de tudo: os *language models*. Eu sempre pensei que IA era sobre código ou matemática, mas aqui fala que a base é estatística da linguagem.
+
+Especialista: Sim. Um *language model* codifica informações estatísticas sobre uma ou mais línguas. Ele aprende a probabilidade de uma palavra aparecer em um certo contexto. Pense no exemplo clássico: se eu digo “Minha cor favorita é...”, o modelo sabe que “azul” é muito mais provável que “carro”.
+
+Curioso: Isso me lembra um pouco de quando eu tentava adivinhar a próxima palavra no meu celular antigo, só que em esteroides, né? [laughing]
+
+Especialista: [laughing] Em essência, sim, mas com uma profundidade estatística muito maior, baseada em décadas de pesquisa, como o trabalho de Claude Shannon sobre entropia da linguagem.
+
+Curioso: Falando em unidades, o capítulo menciona que a unidade básica de um *language model* não é a palavra, mas sim o *token*. O que é exatamente um *token* e por que eles não usam a palavra inteira?
+
+Especialista: O *token* pode ser um caractere, uma palavra ou parte de uma palavra, como o sufixo “-ção”. A quebra do texto original em *tokens* se chama *tokenization*.
+
+Curioso: Então, se eu escrevo “can’t”, ele pode virar “can” e “‘t” separadamente, como no exemplo do GPT-4. Mas por que essa complicação? Por que não usar só palavras?
+
+Especialista: O livro aponta três razões principais. Primeiro, permite que o modelo quebre palavras em componentes com significado, tipo “cook” e “ing”. Segundo, reduz o tamanho do *vocabulary* do modelo, tornando-o mais eficiente.
+
+Curioso: Eficiente em termos de memória, imagino. E a terceira razão?
+
+Especialista: A terceira é que ajuda com palavras desconhecidas. Uma palavra inventada como “chatgpting” pode ser dividida em “chatgpt” e “ing”, dando ao modelo alguma pista estrutural sobre o que ela significa.
+
+Curioso: Ah, então o *token* é um equilíbrio entre ter menos unidades que as palavras, mas mais significado que os caracteres individuais. Faz sentido. E o conjunto de todos os *tokens* que o modelo conhece é o *vocabulary*, certo? O GPT-4 tem mais de 100 mil, o Mixtral tem 32 mil.
+
+Especialista: Exato. O desenvolvedor do modelo decide o método de *tokenization* e o tamanho do *vocabulary*.
+
+Curioso: Ok, agora que entendemos a unidade de trabalho, o capítulo fala sobre dois tipos principais de modelos de linguagem: o *masked language model* e o *autoregressive language model*. Eu sempre ouço falar de modelos generativos, então imagino que um seja o vilão e o outro o herói?
+
+Especialista: [short pause] Não exatamente vilão e herói, mas eles têm propósitos diferentes. O *masked language model* é treinado para preencher lacunas, usando o contexto antes e depois do espaço em branco. Pense em preencher o “__” em “Minha cor favorita é __”. BERT é o exemplo clássico.
+
+Curioso: E eles são bons para tarefas não generativas, tipo classificação de sentimento, onde você precisa entender o contexto completo da frase.
+
+Especialista: Perfeito. Já o *autoregressive language model* é treinado para prever o *próximo* token, usando apenas o contexto anterior. É o que permite a geração contínua, um token após o outro.
+
+Curioso: Ah, então o ChatGPT e a maioria dos modelos que a gente usa para gerar texto são do tipo *autoregressive*?
+
+Especialista: Sim. O livro deixa claro que, a menos que especificado o contrário, “language model” se refere ao modelo autorregressivo hoje em dia, por serem a escolha para geração de texto.
+
+Curioso: E essa capacidade de gerar texto, de completar um prompt, é o que nos leva ao termo *generative AI*, certo?
+
+Especialista: Isso. Como a saída é aberta e o modelo usa seu vocabulário finito para construir saídas potencialmente infinitas, ele é chamado de generativo. Ele é uma máquina de completude.
+
+Curioso: Deixa eu ver se entendi direito: se eu dou o prompt “Para ser ou não ser”, ele completa com “, essa é a questão.” Isso é puramente probabilístico, não é garantia de acerto.
+
+Especialista: Exatamente. É essa natureza probabilística que o torna tão empolgante e, às vezes, frustrante. Mas o capítulo enfatiza que essa simples completude pode ser usada para tradução, sumarização, codificação... tudo enquadrado como uma tarefa de completar o texto dado.
+
+Curioso: Uau. Então, se eu pergunto “Como se diz ‘bom dia’ em japonês?”, ele completa com “Ohayou gozaimasu”. É a mesma mecânica de prever o próximo token.
+
+Especialista: É a mesma mecânica, mas o modelo aprendeu a mapear essa estrutura de completude para diferentes tarefas.
+
+Curioso: Certo. Mas o que permitiu que esses modelos de linguagem chegassem a ser tão grandes, os LLMs? O capítulo fala sobre *self-supervision*. Isso é diferente de aprendizado não supervisionado?
+
+Especialista: É uma distinção importante. O aprendizado supervisionado usa dados rotulados, que são caros. O aprendizado não supervisionado não usa rótulos. O *self-supervision*, ou auto-supervisão, infere os rótulos diretamente dos dados de entrada.
+
+Curioso: Então, no caso da linguagem, a própria sequência de texto fornece o contexto e o rótulo que precisa ser previsto? Tipo, se eu tenho “Eu amo comida de rua.”, o modelo aprende que depois de “Eu amo”, o próximo token é “comida”.
+
+Especialista: Isso. Cada sequência gera múltiplos exemplos de treinamento sem custo de rotulagem humana. É isso que permitiu a escala massiva, pois texto está em todo lugar.
+
+Curioso: Isso é genial para superar o gargalo de rotulagem. E o tamanho do modelo, que define se é um LLM ou não, é medido pelo número de *model parameters*?
+
+Especialista: Sim. Os *model parameters* são as variáveis, geralmente os pesos, que são atualizados durante o treinamento. Quanto mais parâmetros, maior a capacidade de aprendizado do modelo.
+
+Curioso: E o capítulo menciona que modelos maiores precisam de mais dados para maximizar a performance, o que parece contraintuitivo. Se ele é mais esperto, não deveria aprender mais rápido com menos exemplos?
+
+Especialista: [sigh] É um ponto que confunde muita gente. O livro explica que não estamos tentando fazer um modelo grande ter a mesma performance de um pequeno com os mesmos dados. Estamos tentando maximizar a performance geral. Um modelo maior, com mais capacidade, precisa de mais dados para preencher essa capacidade e atingir seu potencial máximo.
+
+Curioso: Entendi. Se você tem um supercomputador, mas só dá a ele um problema de ensino fundamental, você está desperdiçando o poder dele.
+
+Especialista: Exatamente.
+
+Curioso: Beleza, saímos dos LLMs para os *foundation models*. O salto aqui é a inclusão de mais modalidades além do texto, como imagens, vídeos, etc.
+
+Especialista: Isso. Quando um modelo de linguagem incorpora mais modalidades de dados, ele se torna um *multimodal model*. Se for generativo e grande, chamamos de *large multimodal model* (LMM).
+
+Curioso: Então, o Gemini ou o GPT-4V, que veem imagens, são tecnicamente *LMMs*?
+
+Especialista: O livro sugere que sim, eles são melhor caracterizados como *foundation models*, que é o termo guarda-chuva que engloba LLMs e LMMs, pois eles servem de base para muitas aplicações.
+
+Curioso: E o capítulo cita o CLIP como um exemplo de modelo multimodal que não é generativo, mas sim um *embedding model*. O que é um *embedding model* nesse contexto?
+
+Especialista: Um *embedding model* é treinado para produzir vetores, ou *embeddings*, que capturam o significado dos dados de entrada. No caso do CLIP, ele gera *embeddings* conjuntos para texto e imagem, permitindo que o modelo entenda a relação semântica entre eles.
+
+Curioso: Então, se eu tenho um vetor para a imagem de um gato e um vetor para o texto “gato”, esses vetores estariam próximos no espaço vetorial.
+
+Especialista: Essa é a ideia central dos *embeddings*: capturar o significado em forma numérica. E esses modelos de *embedding* são a espinha dorsal dos LMMs generativos.
+
+Curioso: Isso é fascinante. E o capítulo diz que os *foundation models* marcam a transição de modelos específicos para tarefas para *general-purpose models*.
+
+Especialista: Sim. Antes, você tinha um modelo para tradução e outro para classificação de spam. Os *foundation models*, por sua escala e treinamento, já são bons em muitas tarefas “de fábrica”.
+
+Curioso: Mas se eles são tão bons de fábrica, por que a gente precisa fazer mais coisas com eles? O exemplo do varejista que precisa capturar a “voz da marca” me chamou a atenção.
+
+Especialista: Porque “bom o suficiente” nem sempre é “ótimo para o negócio”. Para adaptar um modelo generalista à sua necessidade específica, o capítulo apresenta três técnicas principais de *AI engineering*.
+
+Curioso: As três que eu anotei são *prompt engineering*, *RAG* e *finetuning*.
+
+Especialista: Exato. Vamos começar pelo *prompt engineering*. O que você entende por isso, baseado no que o capítulo descreve?
+
+Curioso: Pelo que eu entendi, é basicamente a arte de escrever instruções muito detalhadas, talvez com exemplos, para guiar o modelo a gerar exatamente o que eu quero, como no exemplo da descrição do produto.
+
+Especialista: Isso. É otimizar a entrada, o *prompt*, para maximizar a qualidade da saída, sem alterar o modelo em si.
+
+Curioso: E o segundo, *Retrieval-Augmented Generation*, ou *RAG*. Isso parece envolver buscar informações externas, certo?
+
+Especialista: Correto. O *RAG* é um padrão de aplicação onde você suplementa as instruções do *prompt* conectando o modelo a uma base de dados externa, como um banco de dados de avaliações de clientes, para que ele use esse contexto para responder.
+
+Curioso: Então, em vez de só pedir para ele escrever a descrição, eu dou a ele as 50 melhores avaliações de clientes para ele se basear. O *RAG* é mais estabelecido em produção do que o outro padrão que ele menciona, o *agentic*?
+
+Especialista: O capítulo afirma que o padrão *RAG* é mais compreendido e já provou funcionar bem em produção, enquanto o padrão *agentic* é mais promissor, mas também mais complexo e ainda em exploração.
+
+Curioso: E a terceira técnica, *finetuning*. Isso é quando a gente realmente mexe no modelo, né?
+
+Especialista: Sim. *Finetuning* é o processo de treinar um pouco mais o modelo, adaptá-lo, usando um conjunto de dados de alta qualidade específico para a sua tarefa.
+
+Curioso: O capítulo menciona que isso é intensivo em memória por causa do tamanho dos modelos, mas que existem técnicas para fazer isso com menos recursos. E ele também menciona uma abordagem mais experimental junto com o *finetuning*...
+
+Especialista: Que é o *model merging*, ou fusão de modelos. É uma técnica mais experimental para combinar capacidades de diferentes modelos.
+
+Curioso: Então, resumindo: *foundation models* são a base, eles são *general-purpose models* que podem ser multimodais (*LMMs*). A gente os usa via *AI engineering*, que é diferente de *ML engineering* porque partimos de um modelo pronto. E para adaptar, usamos *prompt engineering*, *RAG* ou *finetuning*.
+
+Especialista: [short pause] Isso está muito bem sintetizado. E o capítulo finaliza introduzindo o conceito de *AI stack* e como o papel do engenheiro de IA difere do engenheiro de ML tradicional.
+
+Curioso: Ah, o *AI stack*! Eu imagino que seja a pilha de tecnologias que usamos agora. O que mudou em relação à pilha de ML antiga?
+
+Especialista: O capítulo mostra que algumas coisas permanecem, como a necessidade de infraestrutura, mas o foco muda. Com modelos prontos, a engenharia se concentra mais em como orquestrar o uso desses modelos, como gerenciar o *prompting*, a recuperação de contexto (*RAG*), e a otimização da inferência.
+
+Curioso: Otimização da inferência! Isso é importante, né? Se eu hospedo o modelo eu mesmo, eu preciso otimizar para que ele seja rápido e barato. Se eu uso uma API, o provedor cuida disso.
+
+Especialista: Exato. A otimização de inferência, seja no nível do modelo ou do serviço, é crucial se você estiver hospedando o modelo, seja ele open source ou desenvolvido internamente.
+
+Curioso: E o capítulo toca no dilema clássico: *buy-or-build decision*. Construir um modelo do zero versus adaptar um existente.
+
+Especialista: O livro argumenta que adaptar um modelo poderoso existente é geralmente muito mais rápido e barato do que construir do zero. Dez exemplos e um fim de semana contra um milhão de exemplos e seis meses.
+
+Curioso: Nossa, essa comparação é chocante. Mas ele também avisa que modelos específicos para tarefas podem ser menores, mais rápidos e mais baratos de rodar. Então, a decisão de *buy-or-build* depende muito do caso de uso e do custo de inferência a longo prazo.
+
+Especialista: Precisamente. A decisão não é trivial e o livro promete guiar o leitor nessa análise ao longo dos capítulos.
+
+Curioso: Uau, Jorge, cobrimos muita coisa neste primeiro capítulo! Desde a base estatística da linguagem, passando por *tokens*, *self-supervision*, até chegar nos *foundation models* e as técnicas de adaptação como *RAG* e *finetuning*.
+
+Especialista: Foi uma introdução robusta. O Capítulo 1 estabeleceu que a escala dos modelos, possibilitada pela auto-supervisão, criou a oportunidade para a *AI engineering*, focada em alavancar *general-purpose models* em vez de criá-los do zero.
+
+Curioso: Eu estou animada para ver como vamos construir essas aplicações na prática. Então, para quem está nos acompanhando, o próximo episódio vai mergulhar no Capítulo 2, que fala sobre como esses modelos são feitos e as decisões de design que impactam tudo.
+
+Especialista: Isso mesmo. Vamos entender o “como” por trás do poder desses modelos.
+
+Curioso: Perfeito! Obrigada por guiar a gente por essa introdução, Jorge.
+
+Especialista: Eu que agradeço o convite, Liah.
+
+Curioso: E a todos que nos acompanharam, continuem ligados para o próximo episódio de *AI_Engineering_Building_and_Deploying_AI_Systems*! Até lá!

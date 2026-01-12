@@ -18,14 +18,12 @@ build/
 
 # Environment
 .env
-.env.local
-.env.*.local
+
 
 # IDEs
 .vscode/
 .idea/
 *.swp
-.*.swp
 *.swo
 *~
 
@@ -39,12 +37,7 @@ dist/
 dist-ssr/
 *.local
 
-# Database
-*.db
-*.sqlite
 
-# Docker
-docker-compose.override.yml
 
 # OS
 .DS_Store
@@ -53,21 +46,4 @@ Thumbs.db
 # Logs
 *.log
 logs/
-
-# Media files and test data
-*.pdf
-*.mp3
-*.wav
-*.txt
-!README.md
-!requirements.txt
-!USAGE_EXAMPLES.md
-
-# Alembic
-backend/core/alembic/versions/*.py
-!backend/core/alembic/versions/__init__.py
-
-# Temporary test files
-teste*.py
-*_teste.py
 

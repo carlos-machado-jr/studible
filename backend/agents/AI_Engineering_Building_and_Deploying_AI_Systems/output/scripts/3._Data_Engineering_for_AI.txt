@@ -1,0 +1,159 @@
+================================================================================
+ROTEIRO DE PODCAST
+================================================================================
+
+Livro: AI_Engineering_Building_and_Deploying_AI_Systems
+Capítulo: _Data_Engineering_for_AI
+Data de geração: 12/01/2026 17:12:42
+
+================================================================================
+
+Curioso: Olá, pessoal! E aí, Jorge, pronto para mergulhar de cabeça no mundo da engenharia de IA? Eu estou super animado, mas confesso que o título do nosso episódio de hoje me deixou um pouco confuso.
+
+Especialista: Olá, Liah. Estou pronto. E sim, entendo sua confusão. Este episódio é especial porque estamos começando a desvendar o livro "AI_Engineering_Building_and_Deploying_AI_Systems".
+
+Curioso: Isso mesmo! "AI_Engineering_Building_and_Deploying_AI_Systems". É um nome robusto, né? E hoje, estamos focando no primeiro capítulo, que se chama, ironicamente, "Data Engineering for AI". Mas, Jorge, eu esperava que o primeiro capítulo fosse mais sobre o que é IA, sabe?
+
+Especialista: [short pause] Na verdade, Liah, este capítulo, apesar do título focado em dados, serve como uma introdução ampla ao ecossistema. Ele estabelece o porquê de precisarmos de uma nova disciplina, a tal da **AI Engineering**, e mapeia o cenário de aplicações.
+
+Curioso: Ah, entendi! Então, antes de falarmos de dados, precisamos entender o campo de batalha. Qual é a grande sacada? Por que não podemos simplesmente continuar chamando tudo de **ML Engineering**?
+
+Especialista: Essa é a primeira grande distinção que o livro faz. O termo **ML Engineering** não é suficiente para capturar as diferenças cruciais ao trabalhar com **Foundation Models**, que são o foco principal aqui.
+
+Curioso: Foundation Models... tipo o GPT-4, o que está por trás de tudo isso?
+
+Especialista: Exatamente. O livro argumenta que a natureza e o uso desses modelos gigantescos, pré-treinados em vastos conjuntos de dados, exigem uma abordagem de engenharia diferente daquela que tínhamos com modelos de Machine Learning mais tradicionais.
+
+Curioso: E o que mais o autor rejeitou? Eu vi um monte de termos terminados em "Ops" por aí.
+
+Especialista: Sim, ele menciona MLOps, AIOps, LLMOps. A razão para não focar só nisso é que, embora haja sim componentes operacionais, o cerne da **AI Engineering** está mais no "ajuste fino" e na engenharia de adaptação desses modelos base, e não apenas na operação contínua.
+
+Curioso: Então, se não é ML Engineering e não é só "Ops", o que é? O autor fez uma pesquisa, né?
+
+Especialista: Fez sim. Ele perguntou a quem já estava construindo aplicações baseadas em Foundation Models, e a maioria preferiu o termo **AI Engineering**. Ele decidiu seguir a preferência da comunidade.
+
+Curioso: Eu gosto disso! Seguir a galera que está na trincheira. [laughing] Ok, então, estabelecido o termo. Agora, o capítulo mergulha nas aplicações. Eu vi que o número de ferramentas de código aberto está crescendo muito rápido.
+
+Especialista: Sim, o crescimento da comunidade de **AI Engineering** é notável, e isso se reflete na criatividade das aplicações. O livro explora os padrões de uso mais comuns.
+
+Curioso: E esses padrões são classificados de várias formas, né? Eu vi AWS, O’Reilly, Deloitte... cada um com sua taxonomia.
+
+Especialista: Correto. A **Use Case Categorization** varia. A AWS, por exemplo, foca em experiência do cliente, produtividade do funcionário e otimização de processos.
+
+Curioso: E a O’Reilly tinha oito categorias, se não me engano? Programação, análise de dados...
+
+Especialista: Isso. E a Deloitte foca na captura de valor: redução de custos, eficiência, crescimento. E o Gartner trouxe um ponto interessante: a motivação de **Existential Threat** – a necessidade de adotar IA para não falir.
+
+Curioso: Nossa, isso é pesado. Então, a primeira pergunta para qualquer empresa deveria ser: "Se não fizermos isso, vamos morrer?"
+
+Especialista: Exatamente. O livro coloca isso como o nível de risco mais alto na **Use Case Evaluation**: o risco existencial.
+
+Curioso: Deixa eu ver se entendi direito. A avaliação de um caso de uso tem três níveis de prioridade: 1) Risco Existencial, 2) Oportunidade de **Profit/Productivity Boost**, e 3) Apenas **Staying Relevant**, não ficar para trás. É isso?
+
+Especialista: Perfeito. Essa é a hierarquia de priorização que o livro sugere para decidir se vale a pena investir tempo e recursos.
+
+Curioso: Falando em relevância, o estudo de Eloundou et al. sobre **Task Exposure to AI** é fascinante. Ele mostra quais profissões estão mais na mira da IA.
+
+Especialista: Sim, eles definiram exposição como a capacidade da IA reduzir o tempo de uma tarefa em 50% ou mais. Profissões como tradutores e escritores têm exposição altíssima.
+
+Curioso: É assustador pensar que 100% das tarefas de um preparador de impostos podem ser automatizadas, segundo o estudo. [uhm] Mas aí, Jorge, o que a IA é *ruim* em fazer, segundo esse estudo?
+
+Especialista: O estudo aponta que ocupações como cozinheiros, pedreiros e atletas têm exposição muito baixa, pois envolvem habilidades físicas e contextuais que a IA atual não domina.
+
+Curioso: Certo. Agora, sobre as aplicações em si. O capítulo lista um monte de **Common Generative AI Use Cases**, divididos entre **Enterprise vs. Consumer Applications**.
+
+Especialista: Sim, e é importante notar que um único aplicativo pode cair em várias categorias, como sumarização e bots conversacionais.
+
+Curioso: Eu achei muito interessante a divisão entre aplicações internas e externas. As empresas preferem começar com o que é interno, tipo gerenciamento de conhecimento, certo?
+
+Especialista: Exato. Aplicações internas são vistas como de menor risco, pois minimizam problemas de privacidade de dados e falhas catastróficas com o público externo.
+
+Curioso: Então, se eu for construir algo, eu deveria começar com algo mais fechado, tipo classificação, em vez de algo aberto como um chatbot?
+
+Especialista: O livro sugere que sim, porque tarefas **close-ended** são mais fáceis de avaliar e, portanto, os riscos são mais fáceis de estimar, o que é preferido no ambiente corporativo inicial.
+
+Curioso: Falando em tarefas, o coding é o campeão de uso, né? Mas o autor faz uma ressalva sobre a produtividade.
+
+Especialista: Sim. Embora a IA ajude muito em tarefas de codificação mais simples, como documentação ou geração de código, a produtividade cai para tarefas altamente complexas.
+
+Curioso: Então, a previsão de que a IA vai substituir todos os engenheiros de software, tipo o CEO da NVIDIA disse, é um pouco... exagerada?
+
+Especialista: O livro sugere que o papel do desenvolvedor vai mudar, focando menos na codificação braçal e mais em tarefas de maior nível, mas a substituição total não é o consenso aqui.
+
+Curioso: Entendi. E na parte de escrita, o estudo do MIT mostrou que o ChatGPT diminuiu o tempo em 40% e aumentou a qualidade em 18%. Isso é um ganho absurdo!
+
+Especialista: É um ganho significativo, especialmente porque ele ajuda a diminuir a disparidade de qualidade entre profissionais menos e mais habilidosos na escrita.
+
+Curioso: Mas aí vem o lado sombrio, né? O abuso, como os guias de viagem de baixa qualidade na Amazon. Isso me leva a pensar em **AI Product Defensibility**. Se é fácil de construir, como eu me defendo?
+
+Especialista: O livro lista três **AI Product Defensibility** principais: **Technology**, **Data**, e **Distribution Moats**.
+
+Curioso: Tecnologia é difícil, porque se você está usando um Foundation Model, a tecnologia base é a mesma de todo mundo. Distribuição é para os gigantes. Então, sobra o **Data Moat**, certo?
+
+Especialista: O **Data Moat** é mais sutil. Se uma startup consegue coletar dados de uso suficientes para melhorar continuamente o produto, mesmo que o modelo base seja commodity, isso se torna uma barreira. É o famoso "data flywheel".
+
+Curioso: Ah, o "data flywheel"! [laughing] Então, se eu não tenho dados, eu preciso ser muito bom em distribuição ou ter uma tecnologia que os modelos base não conseguem replicar facilmente.
+
+Especialista: Exato. Ou, como outros exemplos citados, construir algo que os gigantes ignoraram, como Calendly ou Mailchimp, que poderiam ter sido apenas features.
+
+Curioso: Ok, planejando a aplicação. Depois de decidir *por que* construir, precisamos definir *o que* é sucesso. Métricas de negócio e o **Usefulness Thresholds**.
+
+Especialista: Sim. Para um chatbot de suporte, as métricas de negócio são claras: automação, volume processado, tempo de resposta. Mas o **Usefulness Threshold** é o quão bom ele *precisa* ser para ser útil.
+
+Curioso: E esse limiar envolve qualidade, latência, custo... Mas o que me chamou a atenção foi a parte da latência. Se o humano demora uma hora, 59 minutos já é um ganho, mesmo que o modelo demore 100ms por token.
+
+Especialista: A latência aceitável é relativa ao processo humano anterior. E isso nos leva ao **Last Mile Challenge**.
+
+Curioso: Ah, o 0 a 60 versus 60 a 100! Eu achei essa analogia perfeita. Construir o demo inicial é fácil, mas chegar à perfeição é o inferno.
+
+Especialista: O livro cita que ir de 0 a 60% de experiência pode levar um mês, mas os últimos 5% podem levar meses adicionais, lidando com alucinações e ajustes finos.
+
+Curioso: Isso é crucial para **Setting Expectations**. Não podemos prometer o mundo só porque o demo rodou bem no fim de semana.
+
+Especialista: De jeito nenhum. O planejamento de **Milestone Planning** precisa incorporar essa dificuldade da última milha.
+
+Curioso: Mudando de chave para a arquitetura. O capítulo detalha o **AI Engineering Stack**, que tem três camadas: **Application Development**, **Model Development** e **Infrastructure**.
+
+Especialista: Sim. E a grande mudança é que, com Foundation Models, a camada de **Application Development** ganhou um peso enorme, algo que não era tão central no ML Engineering tradicional.
+
+Curioso: No ML tradicional, a gente focava em treinar o modelo, então **Model Development** era o rei. Agora, com modelos prontos, a gente foca em como usar eles, certo?
+
+Especialista: Isso. A **Application Development** envolve **Prompt Engineering**, **Context Construction** e a **AI Interface**.
+
+Curioso: E o **Prompt Engineering** é a adaptação sem mexer nos pesos, enquanto o **Finetuning** mexe nos pesos. Qual é a diferença técnica entre **Finetuning** e **Post-training**?
+
+Especialista: O livro explica que, conceitualmente, são parecidos, mas **Post-training** é geralmente o que os desenvolvedores do modelo base fazem (tipo OpenAI ajustando para seguir instruções), enquanto **Finetuning** é o que nós, engenheiros de aplicação, fazemos para adaptar o modelo aos nossos dados específicos.
+
+Curioso: Então, se eu estou usando o modelo pronto, eu estou fazendo **Prompt-based techniques**. Se eu for treinar um pouco mais, é **Finetuning**. E o **Pre-training**?
+
+Especialista: **Pre-training** é treinar do zero, com pesos aleatórios, e é a parte mais cara e intensiva em recursos, geralmente reservada a pouquíssimos players.
+
+Curioso: E o **Dataset Engineering**? No ML antigo era feature engineering, certo? Agora é mais sobre... limpar e organizar dados não estruturados?
+
+Especialista: Exato. Com modelos abertos, o **Dataset Engineering** foca em deduplicação, tokenização, recuperação de contexto e controle de qualidade, especialmente porque as saídas são abertas e a anotação é mais difícil.
+
+Curioso: Falando em saídas abertas, isso torna a **Evaluation Importance** um pesadelo, porque não há um "ground truth" único para comparar.
+
+Especialista: É um desafio central. O exemplo do Gemini versus GPT-4 no MMLU, dependendo de quantos exemplos de prompt você dá (**Prompt Engineering**), mostra como a avaliação é sensível à técnica de adaptação.
+
+Curioso: E a **AI Interface** é onde a coisa fica parecida com desenvolvimento full-stack, né? Não é só um endpoint de API.
+
+Especialista: Sim. A interface pode ser web, extensão de navegador, ou integrada em apps como Discord. Isso traz engenheiros de frontend para o jogo, e o fluxo de trabalho muda para um **Iterative Product-First Approach**.
+
+Curioso: Então, em vez de treinar o modelo primeiro, eu crio a interface, vejo o que o usuário faz, e só depois invisto pesado em dados e modelos se o produto mostrar potencial.
+
+Especialista: Exatamente. O novo fluxo de **AI Engineering Workflow** prioriza a iteração rápida do produto sobre a otimização do modelo, que era o foco do ML tradicional.
+
+Curioso: Uau, Jorge, cobrimos muita coisa! Desde a nomenclatura até o fluxo de trabalho. Para fechar, o capítulo também fala sobre o **Human-in-the-Loop** e o framework **Crawl-Walk-Run**.
+
+Especialista: Sim. O **Human-in-the-Loop** define se a IA só sugere, se ela roteia, ou se ela age sozinha. E o **Crawl-Walk-Run** é a progressão: começar com humanos obrigatórios, depois IA interna, e finalmente, automação total com usuários externos.
+
+Curioso: Fantástico! Então, para resumir este capítulo introdutório do livro "AI_Engineering_Building_and_Deploying_AI_Systems": entendemos que **AI Engineering** é a disciplina moderna focada em adaptar **Foundation Models**, que os casos de uso são vastos, mas a prioridade deve ser guiada pelo risco existencial. Vimos que a defensibilidade reside em **Data Moats**, e que o fluxo de trabalho agora é **Product-First**, priorizando a **AI Interface** e a avaliação constante, mesmo enfrentando o **Last Mile Challenge**.
+
+Especialista: Uma síntese excelente, Liah. Este capítulo nos deu o mapa conceitual. Ele mostra que, embora os princípios de engenharia persistam, a forma como adaptamos e avaliamos modelos abertos e de grande escala é fundamentalmente nova.
+
+Curioso: E agora, Jorge, para onde vamos? Estou pronto para a próxima fase dessa jornada!
+
+Especialista: No próximo episódio, vamos mergulhar no bloco de construção fundamental que discutimos hoje: os próprios Foundation Models, no Capítulo 2.
+
+Curioso: Perfeito! Pessoal, não percam o próximo episódio! Até lá! [laughing]
