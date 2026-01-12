@@ -1,0 +1,149 @@
+================================================================================
+ROTEIRO DE PODCAST
+================================================================================
+
+Livro: AI_Engineering_Building_and_Deploying_AI_Systems
+Capítulo: _Model_Engineering
+Data de geração: 12/01/2026 17:46:06
+
+================================================================================
+
+Curioso: Olá, pessoal! E bem-vindos de volta ao nosso podcast, onde a gente tenta desvendar o mistério por trás da engenharia de IA. [short pause] Hoje, a gente mergulha fundo no capítulo dois do livro AI_Engineering_Building_and_Deploying_AI_Systems, que se chama “Understanding Foundation Models”.
+
+Especialista: Exatamente, Liah. Este capítulo é crucial porque, mesmo que você não vá treinar um modelo do zero, entender as decisões de design que moldam esses modelos de fundação é o que vai te permitir escolher, adaptar e, no fim das contas, construir sistemas de IA robustos em cima deles.
+
+Curioso: Sim! Porque, vamos ser sinceros, a gente usa o ChatGPT, o Gemini, mas saber o que tem debaixo do capô, mesmo que superficialmente, faz toda a diferença. Então, Jorge, o que este capítulo nos ensina sobre essas decisões de design que impactam tudo?
+
+Especialista: O livro foca em três pilares principais, Liah: as decisões sobre os dados de treinamento, a arquitetura do modelo e o tamanho, e, finalmente, como eles são ajustados após o pré-treinamento para se alinharem com o que os humanos esperam.
+
+Curioso: Dados, arquitetura/tamanho e pós-treinamento. Entendi. Mas antes de irmos para a arquitetura, que eu sei que é o Transformer, vamos começar pelo começo: os dados de treinamento. O livro diz que o modelo é tão bom quanto os dados que ele viu, certo?
+
+Especialista: Correto. E a curadoria e a distribuição desses dados são fundamentais. Se não tem dado em vietnamita, o modelo não vai traduzir bem para vietnamita. É bem direto.
+
+Curioso: [laughing] Sim, isso faz sentido. Se você só mostra fotos de cachorros para um modelo de classificação, ele não vai saber o que é um gato. Mas aí vem a parte que me assusta: o livro menciona o Common Crawl. Isso não é basicamente um monte de lixo da internet?
+
+Especialista: [short pause] É uma fonte massiva, Liah. O Common Crawl é um rastreamento esporádico da internet. E sim, a qualidade é questionável. O livro cita que ele contém desinformação, teorias da conspiração, e até sites com baixa credibilidade, como o Washington Post notou.
+
+Curioso: Então, a gente está construindo modelos superpoderosos com base em... fake news? Isso me dá um calafrio. E mesmo assim, modelos como GPT-3 e Gemini usam variações disso?
+
+Especialista: Sim. É o dilema do "usar o que temos, não o que queremos". Muitas vezes, a disponibilidade do dado dita o que é usado. Algumas equipes tentam filtrar, como o OpenAI usando links do Reddit com pelo menos três upvotes para o GPT-2, mas isso ainda não garante qualidade moral ou factual.
+
+Curioso: Certo. Então, se eu quero um modelo que seja ótimo em, sei lá, direito tributário brasileiro, eu não posso depender só do Common Crawl, que é dominado pelo inglês, certo?
+
+Especialista: Exatamente. O livro mostra que o inglês domina, com quase 46% dos dados no Common Crawl. Isso leva a modelos que performam muito melhor em inglês. Para tarefas específicas, você precisa curar datasets que se alinhem com suas necessidades, seja em um domínio específico ou em um idioma sub-representado.
+
+Curioso: Ah, e sobre os idiomas sub-representados, o livro tem umas tabelas chocantes! Tipo, o Punjabi tem um rácio Mundo:Common Crawl de 231 para 1. Isso significa que ele está 231 vezes mais sub-representado do que a população dele sugere?
+
+Especialista: Isso mesmo. O rácio é a proporção da população mundial versus a proporção no dataset. Quanto maior esse rácio, mais o idioma está sendo ignorado no treinamento geral. E isso se reflete na performance, como no MMLU, onde o GPT-4 é muito melhor em inglês do que em línguas como Telugu ou Marathi.
+
+Curioso: E não é só a performance, né? O custo de inferência também muda! O exemplo do Birmanês, que usa dez vezes mais tokens que o Inglês para dizer a mesma coisa, é absurdo. Dez vezes mais caro!
+
+Especialista: É um ponto de engenharia importante. A tokenização varia muito. Linguagens com morfologia mais complexa ou que não são otimizadas para o vocabulário padrão do modelo acabam custando mais caro em tempo e dinheiro de inferência.
+
+Curioso: Deixa eu ver se entendi direito sobre os dados: a qualidade é mais importante que a quantidade bruta, especialmente se a quantidade for de baixa qualidade. E a distribuição geográfica/linguística dos dados define as capacidades e vieses do modelo.
+
+Especialista: Perfeito. E o livro menciona que, embora modelos de propósito geral sejam bons em muitas coisas, para tarefas de nicho, como descoberta de drogas ou análise de exames médicos, você precisa de dados proprietários e específicos, como o AlphaFold fez com proteínas.
+
+Curioso: Ok, dados resolvidos, ou pelo menos a complexidade deles. Agora, vamos para a parte de engenharia pura: a arquitetura. Eu já ouvi falar do Transformer, mas o livro faz parecer que ele é quase um dogma hoje em dia. O que o torna tão especial, e existe algo além dele?
+
+Especialista: O Transformer, introduzido em 2017, dominou porque resolveu dois grandes problemas da arquitetura anterior, a seq2seq baseada em RNNs.
+
+Curioso: Seq2seq, que usa RNNs, certo? Aquelas que processam sequencialmente, tipo, uma palavra de cada vez?
+
+Especialista: Exato. E isso gerava dois gargalos. Primeiro, o decoder usava só o estado final do encoder, como resumir um livro inteiro e tentar responder perguntas só com o resumo. Segundo, o processamento sequencial era lento para sequências longas.
+
+Curioso: E o Transformer resolve isso com o tal do mecanismo de atenção, que é como poder olhar para qualquer página do livro a qualquer momento, certo?
+
+Especialista: Isso. A atenção permite que o modelo pondere a importância de diferentes tokens de entrada ao gerar cada token de saída. E o mais importante: ele elimina o gargalo sequencial no processamento da entrada, permitindo paralelização.
+
+Curioso: Paralelização na entrada, mas ainda sequencial na saída, no decode. O livro chama isso de "Prefill" e "Decode".
+
+Especialista: Sim. O Prefill processa a entrada em paralelo, gerando os vetores chave (Key) e valor (Value) para todos os tokens de entrada. O Decode gera um token por vez, usando esses vetores pré-calculados.
+
+Curioso: E a mágica da atenção usa vetores Q, K e V. Query, Key e Value. O Q é o que eu estou procurando, o K é como um índice da página, e o V é o conteúdo da página?
+
+Especialista: Essa é uma ótima analogia. O Q é o estado atual do decoder. O K é como um rótulo para cada token anterior. O mecanismo calcula a similaridade entre Q e K (o produto escalar) para decidir o quanto usar do V, que é a informação real daquele token anterior.
+
+Curioso: E aí, para não ficar só olhando para um lugar, eles usam "multi-headed attention", que é tipo ter vários pares de olhos olhando para diferentes grupos de tokens ao mesmo tempo?
+
+Especialista: Exatamente. O Llama 2-7B, por exemplo, divide os vetores em 32 cabeças de atenção. Isso permite que o modelo capture diferentes tipos de relações contextuais simultaneamente.
+
+Curioso: Uau. E a arquitetura inteira é feita de blocos Transformer, que têm o módulo de atenção e o módulo MLP, que é só umas camadas lineares com funções de ativação não-lineares, tipo ReLU ou GELU.
+
+Especialista: Sim. E o livro menciona que, embora o Transformer domine, há alternativas surgindo, como os SSMs (State Space Models), com o Mamba mostrando que pode ter escalabilidade linear com o comprimento da sequência, ao contrário do custo quadrático dos Transformers.
+
+Curioso: Então, a arquitetura é importante, mas o Transformer é o rei otimizado. Mas vamos falar de tamanho. O número de parâmetros. O livro diz que, em geral, mais parâmetros = mais capacidade de aprender.
+
+Especialista: Sim, mas o livro rapidamente introduz nuances. O tamanho do modelo, medido em parâmetros, é um proxy para a capacidade de aprendizado. Mas ele não é tudo.
+
+Curioso: Tipo, um modelo de 13B treinado numa frase só é pior que um menor bem treinado?
+
+Especialista: Exatamente. A quantidade de dados, medida em tokens de treinamento, é o outro lado da moeda. O livro compara Llama 1 (1.4 trilhão de tokens) com Llama 3 (15 trilhões de tokens).
+
+Curioso: Então, temos três sinais de escala: parâmetros (capacidade), tokens de treinamento (aprendizado) e FLOPs (custo). E o custo é astronômico, né? O exemplo do GPT-3 custando milhões de dólares só em eletricidade e GPU, mesmo com 70% de utilização.
+
+Especialista: É um gargalo real. E o livro introduz a ideia de modelos *compute-optimal*, baseada na Lei de Escala de Chinchilla.
+
+Curioso: Ah, Chinchilla! Aquela regra de ouro: para ser *compute-optimal*, você precisa de aproximadamente 20 vezes mais tokens de treinamento do que o número de parâmetros do modelo. Um modelo de 3B precisa de 60B de tokens.
+
+Especialista: Isso. É a receita para maximizar a performance dado um orçamento de FLOPs. Mas o livro alerta que isso é para modelos densos e dados humanos.
+
+Curioso: E o que acontece se a gente for muito além do que Chinchilla sugere? O livro fala de *Scaling Extrapolation* e *Scaling Bottlenecks*.
+
+Especialista: Extrapolação de escala é tentar adivinhar os hiperparâmetros ideais para um modelo gigante, testando em modelos pequenos primeiro, porque treinar o gigante é caro demais.
+
+Curioso: E os gargalos? O livro aponta dois grandes: a escassez de dados de treinamento e a eletricidade. Estamos ficando sem dados humanos na internet!
+
+Especialista: Sim, e isso leva a dois problemas interligados. Primeiro, a ascensão de dados gerados por IA, que pode degradar a performance se usada recursivamente. Segundo, a corrida por dados proprietários, como os acordos da OpenAI com a mídia.
+
+Curioso: E a eletricidade, que pode limitar o crescimento de data centers a apenas duas ordens de magnitude, enquanto o tamanho dos modelos já cresceu muito mais que isso. Isso é assustador.
+
+Especialista: É um limite físico real para o crescimento exponencial que vimos até agora.
+
+Curioso: Ufa. Então, cobrimos dados, arquitetura Transformer, escala, e os gargalos. Agora, a parte que transforma o monstro bruto em algo usável: o Pós-Treinamento. O pré-treinamento te dá um modelo que só completa texto, certo?
+
+Especialista: Exato. Ele é capaz, mas não sabe conversar ou ser seguro. O pós-treinamento tem dois passos principais: Supervised Finetuning (SFT) e Preference Finetuning.
+
+Curioso: SFT é basicamente ensinar o modelo a ser um bom assistente, dando exemplos de (prompt, resposta) ideais, tipo clonagem de comportamento.
+
+Especialista: Isso. Você usa dados de demonstração de alta qualidade, muitas vezes criados por labelers muito educados, para ensinar o modelo a responder instruções em vez de apenas completar frases.
+
+Curioso: E o custo disso é alto! O livro menciona que 13.000 pares de demonstração para o InstructGPT custaram $130.000, sem contar o custo de design e controle de qualidade.
+
+Especialista: É um investimento pesado em anotação humana. E aí vem o Preference Finetuning, que é onde a gente tenta capturar o que é "preferência humana", que é subjetivo pra caramba.
+
+Curioso: Essa parte é complexa. O objetivo é alinhar o modelo com preferências humanas, mas o que é isso? O livro cita exemplos polêmicos como controle de armas ou aborto.
+
+Especialista: Exatamente. É um objetivo ambicioso. As técnicas mais famosas são RLHF (Aprendizado por Reforço com Feedback Humano) e, mais recentemente, DPO (Otimização de Preferência Direta).
+
+Curioso: O RLHF usa um Modelo de Recompensa (Reward Model) para dar notas. E para treinar esse RM, é mais fácil pedir para os humanos compararem duas respostas (winning vs. losing) do que dar uma nota absoluta, certo? Isso gera os Dados de Comparação.
+
+Especialista: Sim, a estratégia *Best of N* ou a comparação direta é mais confiável. O RM é treinado para maximizar a diferença de pontuação entre a resposta vencedora e a perdedora.
+
+Curioso: E se eu não quiser usar RL, o livro menciona que algumas empresas usam só o Modelo de Recompensa para gerar N respostas e escolher a melhor, a *Best of N strategy*.
+
+Especialista: Isso mesmo. É uma forma de usar o feedback sem a complexidade do loop de reforço.
+
+Curioso: Ok, Jorge, chegamos ao final do capítulo, e a última parte é sobre Amostragem (Sampling). Isso é o que acontece depois que o modelo calcula as probabilidades de todos os tokens.
+
+Especialista: Sim. A amostragem é como o modelo escolhe o próximo token. Se ele sempre escolhesse o mais provável, teríamos o *Greedy Sampling*, que gera respostas chatas.
+
+Curioso: Chato como um modelo que só diz "Minha cor favorita é verde" porque verde tem 50% de chance e vermelho 30%.
+
+Especialista: Exato. Para injetar criatividade, usamos a *Temperatura*. Se a temperatura é alta, a distribuição de probabilidade fica mais "caótica", dando chance para tokens menos prováveis aparecerem.
+
+Curioso: Então, temperatura baixa = previsível, mas chato. Temperatura alta = criativo, mas talvez incoerente. E o livro menciona que, na prática, temperatura zero significa apenas usar o argmax, que é o Greedy Sampling.
+
+Especialista: Isso. E além da temperatura, temos o Top-k e Top-p, que são outras formas de restringir o conjunto de tokens que o modelo pode amostrar, para manter a coerência enquanto se permite alguma aleatoriedade.
+
+Curioso: Uau, Jorge, cobrimos muita coisa! Desde a sujeira do Common Crawl até a matemática da Temperatura na amostragem.
+
+Especialista: Foi um capítulo denso, Liah. Cobrimos as decisões fundamentais: dados (curadoria e distribuição), arquitetura (Transformer e alternativas), escala (Chinchilla e gargalos de dados/energia), e o alinhamento pós-treinamento (SFT, RLHF/DPO) e como a amostragem molda a saída final.
+
+Curioso: Eu saio daqui entendendo que construir um modelo de fundação é um ato de equilíbrio constante entre o que é tecnicamente possível, o que é financeiramente viável, e o que a sociedade espera. [sigh] É muita coisa para processar!
+
+Especialista: É a essência da engenharia de IA hoje. E o mais legal é que este capítulo estabelece a base para tudo que vem depois.
+
+Curioso: Perfeito! Então, pessoal, no nosso próximo episódio, vamos continuar a jornada pelo livro AI_Engineering_Building_and_Deploying_AI_Systems, e vamos mergulhar no Capítulo 3, que, se não me engano, fala sobre avaliação de modelos. Até lá!
+
+Especialista: Até a próxima!
