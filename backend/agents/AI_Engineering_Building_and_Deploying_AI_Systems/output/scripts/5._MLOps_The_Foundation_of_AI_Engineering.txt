@@ -1,0 +1,187 @@
+================================================================================
+ROTEIRO DE PODCAST
+================================================================================
+
+Livro: AI_Engineering_Building_and_Deploying_AI_Systems
+Capítulo: _MLOps_The_Foundation_of_AI_Engineering
+Data de geração: 13/01/2026 17:51:06
+
+================================================================================
+
+Curioso: Olá, pessoal! Sejam muito bem-vindos de volta ao nosso podcast. Eu sou a Liah, a curiosa da dupla, e hoje a gente mergulha fundo em um tópico que é a espinha dorsal da engenharia de IA: MLOps e a fundação dos sistemas de IA.
+
+Especialista: Olá, Liah. É um prazer estar aqui para desvendar o conteúdo deste capítulo.
+
+Curioso: Exatamente! Estamos falando do capítulo sobre MLOps, a fundação da Engenharia de IA, do livro "AI_Engineering_Building_and_Deploying_AI_Systems". Jorge, eu estava lendo e fiquei impressionada com a quantidade de detalhes técnicos sobre como esses modelos funcionam por baixo dos panos, especialmente quando eles estão gerando texto. A gente precisa falar sobre as probabilidades, porque elas parecem ser a chave de tudo, mas também causam uns problemas esquisitos.
+
+Especialista: Sim, as probabilidades são centrais. E o capítulo começa justamente abordando uma dificuldade matemática que surge ao lidar com elas: o problema do *underflow*.
+
+Curioso: *Underflow*? [uhm] Isso soa como algo que acontece quando o número fica pequeno demais, tipo, some? Eu imagino que, com tantos tokens possíveis, a chance de um token específico ser escolhido é minúscula, né?
+
+Especialista: É exatamente isso. O *underflow problem* ocorre quando um número é tão pequeno que o formato de representação da máquina o arredonda para zero. Pense em um vocabulário de 100.000 tokens. A probabilidade de um token específico ser o próximo pode ser minúscula, e se multiplicarmos muitas dessas probabilidades pequenas, o resultado pode ser menor do que o menor número que o sistema consegue representar, resultando em zero.
+
+Curioso: Zero? Mas se a probabilidade vira zero, o modelo nunca mais vai poder escolher aquele caminho, mesmo que ele fosse um caminho válido, só porque o número era muito pequeno? Isso parece um erro de cálculo que afeta a lógica.
+
+Especialista: Para mitigar isso, a solução que o capítulo destaca é usar a *log scale*, ou escala logarítmica. Em vez de trabalhar com as probabilidades diretamente, trabalhamos com os logaritmos delas, que são as *logprobs*, ou log probabilidades.
+
+Curioso: Ah, entendi! O logaritmo transforma multiplicação em soma, certo? Então, em vez de multiplicar probabilidades minúsculas, a gente soma os logaritmos, que são números negativos, mas muito mais gerenciáveis e menos propensos a virar zero por arredondamento.
+
+Especialista: Perfeito. A transformação para a escala logarítmica é crucial para a estabilidade numérica ao lidar com a multiplicação de muitas probabilidades pequenas, como acontece na geração de sequências longas.
+
+Curioso: Mas aí vem a parte que me frustra um pouco: nem sempre a gente consegue ver essas *logprobs*! O capítulo menciona que alguns provedores de API, como a OpenAI, limitam isso, ou nem expõem. Por quê? É para esconder o segredo do modelo?
+
+Especialista: [short pause] É uma combinação de fatores. O capítulo sugere que, além da segurança e da dificuldade de replicar o modelo, a limitação da API de *logprobs* pode ser uma medida de segurança. Se as probabilidades exatas de cada token são expostas, fica mais fácil para alguém tentar engenharia reversa ou replicar o comportamento do modelo.
+
+Curioso: Faz sentido. Ok, superamos o *underflow* com *logprobs* e escala logarítmica. Agora, vamos falar de como o modelo realmente escolhe o próximo token, porque ele não pode simplesmente escolher o mais provável sempre, senão seria chato. Isso entra na parte de *Sampling*.
+
+Especialista: Exato. A amostragem (*Sampling*) é o que injeta a aleatoriedade e a diversidade nas respostas. O processo padrão envolve calcular a distribuição de probabilidade sobre todo o vocabulário usando a camada *softmax* sobre os *logits*.
+
+Curioso: E essa *softmax* é cara, né? O capítulo fala que ela precisa de duas passagens sobre todos os valores possíveis. Para um vocabulário gigante, isso deve ser um pesadelo de computação.
+
+Especialista: É computacionalmente caro. E é aí que entram as técnicas para otimizar isso, como o *Top-k sampling*.
+
+Curioso: *Top-k sampling*. Deixa eu ver se entendi direito: em vez de fazer *softmax* em 100.000 tokens, a gente só pega os *k* mais prováveis e faz a *softmax* só neles? Tipo, se $k=50$, a gente só considera os 50 melhores candidatos?
+
+Especialista: Isso mesmo. Você restringe o espaço de amostragem aos *k* tokens com os *logits* mais altos. Isso reduz drasticamente o custo computacional, pois o *softmax* é aplicado a um conjunto muito menor.
+
+Curioso: E o *k* define o quão previsível ou interessante o texto vai ser, certo? Se $k$ for pequeno, o texto fica mais previsível, mas menos diverso.
+
+Especialista: Correto. Um $k$ pequeno limita a criatividade, mas garante que o modelo se atenha a palavras muito prováveis.
+
+Curioso: Mas aí o capítulo levanta um ponto importante: o $k$ é fixo. E se eu fizer uma pergunta que só tem duas respostas óbvias, tipo "Sim ou Não"? Usar $k=50$ seria desperdício, ou pior, introduziria opções irrelevantes.
+
+Especialista: [nodding] Essa limitação do *Top-k* leva diretamente ao *Top-p sampling*, também chamado de *Nucleus sampling*.
+
+Curioso: *Top-p*! Esse é o que usa a probabilidade acumulada, certo? A gente soma as probabilidades dos tokens mais prováveis em ordem decrescente até atingir um valor $p$, tipo 0.9 ou 0.95. Só os tokens que caíram dentro desse limite de probabilidade acumulada são considerados.
+
+Especialista: Exatamente. O *Top-p* é dinâmico. Se o contexto exige poucas opções (como no seu exemplo "Sim ou Não"), o conjunto de tokens considerados será pequeno. Se o contexto é aberto ("Qual o sentido da vida?"), o conjunto será maior, pois a probabilidade se espalha por mais opções.
+
+Curioso: Então, o benefício principal do *Top-p* não é necessariamente reduzir o custo do *softmax* — embora possa acontecer —, mas sim garantir que a amostragem seja mais contextualizada, focando no núcleo (*nucleus*) de valores relevantes.
+
+Especialista: Isso. E o capítulo menciona uma variação, o *Min-p sampling*, onde você define uma probabilidade mínima que um token deve ter para ser sequer considerado.
+
+Curioso: Certo. Agora, falando em custo e tempo, a gente precisa parar de gerar texto em algum momento. A *Stopping condition*.
+
+Especialista: A *Stopping condition* é vital para controlar a latência e o custo, já que APIs cobram por token de saída.
+
+Curioso: A forma mais simples é um limite fixo de tokens, mas isso corta frases no meio, o que é péssimo. A outra é usar *stop tokens* ou *stop words*, como o token de fim de sequência.
+
+Especialista: Sim. O desafio com a parada antecipada, especialmente se você está pedindo formatos estruturados como JSON, é que o modelo pode parar no meio da estrutura, deixando um colchete ou chave faltando, e aí o output fica inutilizável.
+
+Curioso: Ah, sim! Se ele para no meio de um JSON, o parser quebra. Isso me leva a pensar em como garantir que a gente consiga a melhor resposta possível, mesmo que a geração seja custosa. Isso é o *Test Time Compute*.
+
+Especialista: O *Test Time Compute* é a ideia de gerar múltiplas respostas para aumentar a chance de obter uma boa qualidade, alocando mais recursos na inferência.
+
+Curioso: O capítulo cita a técnica *Best of N*, que é gerar aleatoriamente $N$ respostas e escolher a melhor. Mas também menciona o *Beam Search*, que é mais estratégico, mantendo um feixe (*beam*) dos candidatos mais promissores a cada passo.
+
+Especialista: O *Beam Search* foca em manter os caminhos mais prováveis globalmente, enquanto o *Best of N* puro depende mais da diversidade introduzida pelas variáveis de amostragem.
+
+Curioso: E como a gente escolhe a melhor entre as $N$ geradas? A primeira opção é a probabilidade da sequência inteira, que é o produto das probabilidades dos tokens.
+
+Especialista: Mas, como vimos, trabalhar com produto de probabilidades pequenas leva ao *underflow* de novo. Por isso, o mais comum é usar o *Logprob of a sequence*, que é a soma dos *logprobs* dos tokens.
+
+Curioso: E aí, se a gente soma *logprobs* (que são negativos), sequências mais longas sempre terão um *logprob* total menor, certo? Isso viciaria a escolha para respostas curtas.
+
+Especialista: Exatamente. Para evitar esse viés, o capítulo destaca o uso do *Average logprob*, que é a soma dos *logprobs* dividida pelo comprimento da sequência. É isso que a API da OpenAI usa, por exemplo, no parâmetro `best_of`.
+
+Curioso: Então, *Average logprob* é a métrica de qualidade interna para escolher o melhor entre as amostras geradas. Mas o capítulo também fala de métodos mais sofisticados, como usar um *Reward model* ou *Verifiers*.
+
+Especialista: Sim. *Reward models* e *Verifiers* são essenciais. O capítulo cita que o uso de um *verifier* pode dar um ganho de performance comparável a aumentar o tamanho do modelo em 30 vezes! Isso mostra o poder do *Test Time Compute* bem aplicado.
+
+Curioso: Uau, isso é muita eficiência! Mas gerar 400 amostras, como no experimento da OpenAI, deve ser caríssimo na produção.
+
+Especialista: [sigh] É caro. O capítulo aponta que, embora haja ganhos, na prática, ninguém em produção gera milhares de amostras por inferência devido ao custo astronômico. Mas para tarefas críticas, como raciocínio complexo, gerar múltiplas saídas e usar a *Self-consistency* — escolher a resposta mais frequente entre as amostras — é muito útil.
+
+Curioso: *Self-consistency*! Tipo, se eu peço para resolver um problema de matemática 10 vezes, e 7 vezes a resposta é '5', eu confio no 5. Isso é ótimo para tarefas que exigem respostas exatas.
+
+Especialista: Exato. E se a gente não consegue a resposta exata, mas precisa de um formato específico, entramos no mundo das *Structured outputs*.
+
+Curioso: Ah, as saídas estruturadas! Isso é crucial para integrar LLMs em sistemas maiores, como em *Semantic parsing*, onde a saída precisa ser SQL válido, ou para alimentar outras ferramentas em fluxos agenticos.
+
+Especialista: Sim. E o capítulo lista várias abordagens para forçar essa estrutura. A primeira linha de defesa é o *Prompting*, mas sabemos que não é garantido.
+
+Curioso: Depois vem o *Post-processing*, que é tipo um corretor ortográfico para o JSON quebrado, adicionando colchetes que faltaram. É barato, mas só funciona para erros pequenos e repetitivos.
+
+Especialista: Correto. E para um tratamento mais intensivo, temos o *Constrained sampling*.
+
+Curioso: *Constrained sampling*... Isso envolve filtrar os *logits* antes da amostragem, garantindo que só tokens que satisfazem uma gramática ou regra sejam considerados. Mas isso exige definir a gramática para cada formato (JSON, Regex, etc.), o que é complexo e não generaliza bem.
+
+Especialista: É um investimento alto em implementação para cada formato específico. E a abordagem mais robusta, embora mais custosa em termos de treinamento, é o *Finetuning*.
+
+Curioso: O *Finetuning* é o tratamento de choque, né? Treinar o modelo no formato desejado. E para classificação, podemos até adicionar uma *Classifier head* na arquitetura para forçar a saída a ser uma das classes pré-definidas.
+
+Especialista: Isso é uma modificação arquitetural que garante a saída estruturada, embora o *finetuning* geral já melhore muito a confiabilidade do formato.
+
+Curioso: Certo. Depois de falar de controle de saída, o capítulo mergulha no que torna tudo isso tão difícil: a *Probabilistic nature of AI*.
+
+Especialista: Essa é a essência do desafio da engenharia de IA com modelos generativos. A aleatoriedade na amostragem significa que, para o mesmo input, podemos ter outputs diferentes.
+
+Curioso: Tipo, se o modelo acha que comida vietnamita tem 70% de chance de ser a melhor, ele vai dizer isso 70% das vezes. Isso é ótimo para criatividade, mas péssimo para fatos. E isso gera *Inconsistency*.
+
+Especialista: A *Inconsistency* se manifesta de duas formas que você mencionou: *Same input, different outputs* e *Slightly different input, drastically different outputs*.
+
+Curioso: Para o primeiro caso, a gente pode usar *caching* ou, como vimos, fixar as variáveis de amostragem como *Temperature*, *top-p*, e *top-k*. E também fixar a *seed variable* do gerador de números aleatórios.
+
+Especialista: Exato. Mas o capítulo alerta que mesmo fixando tudo, o hardware pode introduzir variações, o que mina a confiança do usuário.
+
+Curioso: E a segunda inconsistência, a sensibilidade a pequenas mudanças no input, é mais difícil de resolver só com variáveis de amostragem. Isso exige *prompting* cuidadoso e sistemas de memória.
+
+Especialista: Sim. E a inconsistência nos leva à *Hallucination*, que é quando o modelo inventa fatos. O capítulo cita o caso da firma de advocacia multada por usar fatos falsos gerados pelo ChatGPT.
+
+Curioso: Isso é assustador. O capítulo explora duas hipóteses para a alucinação. A primeira é a *Self-delusion hypothesis*, ou "bola de neve de alucinações".
+
+Especialista: A ideia é que o modelo trata o que ele mesmo gerou como um fato dado, e se a primeira premissa gerada for ligeiramente errada, ele constrói uma narrativa completamente falsa sobre essa base.
+
+Curioso: Tipo, ele se convence de que o produto na imagem é leite, e aí lista leite como ingrediente! E a segunda hipótese é a *Mismatched internal knowledge hypothesis*.
+
+Especialista: Essa foca no treinamento supervisionado (*SFT*). Se os labelers usam conhecimento que o modelo não tem ao escrever as respostas de referência, estamos ensinando o modelo a inventar para imitar o estilo deles.
+
+Curioso: E o capítulo menciona que o *RLHF* (Reinforcement Learning from Human Feedback) pode até piorar a alucinação em alguns casos, como no InstructGPT, embora melhore a preferência humana geral.
+
+Especialista: É um trade-off complexo. Para mitigar, o capítulo sugere pedir respostas concisas, pois menos tokens gerados significam menos chance de desviar para o erro.
+
+Curioso: Ufa! Cobrimos a geração e os problemas de probabilidade. Agora, a segunda metade do capítulo foca em como medir tudo isso, saindo da geração e indo para a avaliação.
+
+Especialista: Sim. A avaliação é crucial. O capítulo faz uma distinção fundamental entre avaliação exata e subjetiva.
+
+Curioso: Avaliação exata é aquela sem ambiguidade, como um teste de múltipla escolha. E para geração de texto aberto, temos duas abordagens principais: *Functional correctness* e *Similarity measurements against reference data*.
+
+Especialista: Exatamente. A *Functional correctness* é o padrão ouro, medindo se o sistema faz o que deveria. É fácil de automatizar em código, onde temos *Execution accuracy* e a métrica *Pass@k*.
+
+Curioso: *Pass@k*! Se eu gero $k$ soluções de código, e pelo menos uma passa nos testes, o problema está resolvido para aquele $k$. Isso faz total sentido para código.
+
+Especialista: E para tarefas onde a funcionalidade não é um código executável, recorremos à comparação com dados de referência. Aí entramos nas *Similarity measurements*.
+
+Curioso: Temos o *Exact match*, que é binário, mas falha miseravelmente em tradução ou respostas abertas, pois é impossível listar todas as respostas corretas.
+
+Especialista: Por isso, passamos para a *Lexical similarity*, que mede a sobreposição de tokens. O capítulo cita métricas clássicas como *BLEU*, *ROUGE*, *METEOR++*, *TER* e *CIDEr*.
+
+Curioso: Mas o problema do lexical é que ele não entende significado. "Let's eat, grandma" vs "Let's eat grandma" são muito diferentes lexicalmente, mas semanticamente, a vírgula muda tudo!
+
+Especialista: [short pause] Exato. E para capturar o significado, precisamos de *Semantic similarity*, que usa *Embeddings*.
+
+Curioso: Então, a ideia é transformar o texto em um vetor (*embedding*) e medir a distância entre eles, geralmente usando *Cosine similarity*. Métricas como *BERTScore* e *MoverScore* usam isso.
+
+Especialista: Sim. E o capítulo dedica um momento para explicar que um *embedding* é uma representação numérica de baixa dimensão que captura o significado.
+
+Curioso: Deixa eu ver se entendi a diferença entre as métricas de similaridade: *Exact match* é tudo ou nada. *Lexical similarity* olha as palavras e n-gramas. *Semantic similarity* olha o significado através de vetores.
+
+Especialista: Perfeito. E o capítulo também toca nas métricas de linguagem pura, que são importantes para entender o modelo base, mesmo que não sejam ideais para avaliação de tarefas finais.
+
+Curioso: Ah, sim! *Perplexity* (PPL), *Entropy*, *Cross entropy*, *BPC* e *BPB*. Eu achei a *Perplexity* fascinante. Ela mede a incerteza do modelo ao prever o próximo token. Quanto menor, mais confiante e melhor ele é no texto de treinamento.
+
+Especialista: E o capítulo explica que, embora PPL seja um bom proxy para modelos pré-treinados, ele pode piorar após *Finetuning* com SFT ou RLHF, pois o modelo foca em seguir instruções em vez de apenas prever o próximo token estatisticamente.
+
+Curioso: E tem um uso super prático para PPL: detectar *Data contamination*! Se o PPL do modelo em um benchmark é muito baixo, é porque ele provavelmente viu aquele dado no treinamento.
+
+Especialista: Isso mesmo. E para fechar o ciclo de avaliação, o capítulo introduz a ideia de usar IA para avaliar IA, o *AI as a judge*, que é subjetivo, mas necessário para tarefas abertas.
+
+Curioso: Jorge, que viagem! Saímos do *underflow* matemático, passamos por todas as formas de amostragem, controlamos a saída com *constraints*, entendemos a natureza probabilística que causa alucinações, e terminamos com um arsenal de métricas para avaliar se tudo isso funcionou.
+
+Especialista: Foi uma jornada intensa pelo coração da engenharia de modelos de fundação, Liah. O capítulo estabelece que, embora a construção do modelo seja complexa, a engenharia de sistemas ao redor dele — amostragem, controle de saída e, crucialmente, avaliação — é o que define o sucesso em produção.
+
+Curioso: Exatamente! A gente precisa construir fluxos de trabalho que aceitem a probabilidade, mas a controlem. E a avaliação sistemática é a nossa rede de segurança.
+
+Especialista: Sem dúvida. O próximo passo lógico, como o livro indica, é aprofundar exatamente nessa rede de segurança.
+
+Curioso: Então, pessoal, no nosso próximo episódio, vamos mergulhar no Capítulo 3, que é inteiramente dedicado à metodologia de avaliação. Preparem-se para mais métricas e desafios! Até lá!

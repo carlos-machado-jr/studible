@@ -1,0 +1,139 @@
+================================================================================
+ROTEIRO DE PODCAST
+================================================================================
+
+Livro: AI_Engineering_Building_and_Deploying_AI_Systems
+Capítulo: _Model_Deployment_and_Serving
+Data de geração: 13/01/2026 20:13:15
+
+================================================================================
+
+Curioso: Olá, Jorge! Que bom estar de volta para mais um episódio. Hoje a gente vai mergulhar fundo em um tópico que, honestamente, me dá um pouco de vertigem: avaliação. Estamos falando do capítulo sobre *Model Deployment and Serving* do livro *AI_Engineering_Building_and_Deploying_AI_Systems*.
+
+Especialista: Olá, Liah. Vertigem é o termo certo, porque a avaliação de sistemas de IA, especialmente os generativos, é um campo que evolui muito rápido e é cheio de nuances.
+
+Curioso: Exato! Eu estava lendo e percebi que o capítulo começa falando de *embeddings*. Eu sempre penso em vetores numéricos, tipo [0.11, 0.02, 0.54], e me pergunto: como diabos eu sei se esse monte de número representa bem o texto "o gato senta no tapete"? [laughing]
+
+Especialista: Essa é a pergunta central da **Avaliação de embeddings**. A ideia básica, como o livro menciona, é que um algoritmo de embedding é bom se textos mais parecidos tiverem vetores mais próximos no espaço vetorial.
+
+Curioso: Certo. E essa proximidade, a gente mede com o quê? É tipo uma distância euclidiana ou tem um nome chique?
+
+Especialista: O livro foca na **Similaridade de cosseno**. É a métrica padrão para medir o ângulo entre dois vetores. Se o cosseno for 1, eles apontam para a mesma direção, ou seja, são muito similares. Se for 0, são ortogonais, independentes.
+
+Curioso: Ah, entendi. Então, o embedding de "o gato senta no tapete" tem que ter um cosseno alto com "o cachorro brinca na grama", mas um cosseno baixo com "pesquisa de IA é super divertida". Faz sentido. Mas como a gente testa isso em escala?
+
+Especialista: Para testar em escala e em múltiplas tarefas, o livro cita o **MTEB**, que significa **Massive Text Embedding Benchmark**. Ele avalia a qualidade dos embeddings em diversos cenários, como classificação ou sistemas de recomendação.
+
+Curioso: MTEB, anotado. Mas Jorge, o capítulo dá uma guinada interessante depois, falando de **Embeddings multimodais**. Isso significa que o vetor não representa só texto, mas também imagens, áudio...?
+
+Especialista: Exatamente. É a fronteira de mapear dados de diferentes naturezas — modalidades — para um mesmo espaço vetorial.
+
+Curioso: E aí entram os nomes famosos, tipo o **CLIP**, que junta texto e imagem, certo?
+
+Especialista: O **CLIP** foi um dos pioneiros importantes nisso, usando pares (imagem, texto) para treinar codificadores separados e projetar os embeddings resultantes em um **Espaço de embedding conjunto**. O objetivo é que o embedding da imagem de um pescador fique perto do embedding do texto "um pescador".
+
+Curioso: Que loucura! E o livro menciona outros, como o **ULIP** e o **ImageBind**. O ULIP lida com nuvens de pontos 3D, e o ImageBind vai além, cobrindo seis modalidades, incluindo áudio.
+
+Especialista: Isso mesmo. O **ULIP** foca em texto, imagem e nuvens de pontos 3D, enquanto o **ImageBind** expande para incluir áudio também, criando um espaço de representação bem mais rico.
+
+Curioso: Deixa eu ver se entendi direito essa parte multimodal: se eu tenho um embedding de texto e um de imagem no mesmo espaço, eu posso fazer busca de imagem usando só texto, porque a distância entre eles no espaço me diz a similaridade conceitual.
+
+Especialista: Perfeito. Essa comparação direta entre modalidades diferentes é o grande poder do **Espaço de embedding conjunto**.
+
+Curioso: Ok, mudando radicalmente de assunto, a próxima seção é sobre **AI as a judge**. Isso me pareceu a coisa mais "meta" possível: usar IA para julgar IA. [laughing]
+
+Especialista: É uma tendência fortíssima, Liah. O livro explica que isso se tornou prático por volta de 2020, com modelos como o GPT-3, e hoje é um método muito comum, especialmente para respostas abertas onde a avaliação humana é lenta e cara.
+
+Curioso: Mas por que usar um juiz de IA? O livro diz que eles são rápidos, fáceis e, o mais importante, podem trabalhar sem dados de referência, o que é ótimo para produção.
+
+Especialista: Exato. E você pode pedir para ele julgar qualquer critério: **correção, repetitividade, toxicidade, alucinações**, o que for.
+
+Curioso: E a confiabilidade? Se eu não confio no modelo que gera, como confio no modelo que julga?
+
+Especialista: O livro aponta que estudos mostram uma forte **Correlação entre AI judge e avaliadores humanos**. Por exemplo, no **MT-Bench**, o GPT-4 teve 85% de concordância com humanos. E no **AlpacaEval**, a correlação com o leaderboard da Chat Arena (que é humano) foi quase perfeita, 0.98.
+
+Curioso: Uau, 85% é alto! E outra coisa legal que ele faz é a **Explicação de decisões do AI judge**. Isso ajuda muito na auditoria, né?
+
+Especialista: Sim, a capacidade de explicar o porquê da nota é crucial para entender e confiar no julgamento.
+
+Curioso: Certo, então, como eu peço para ele julgar? O capítulo lista três **Abordagens de prompt para AI judge**: avaliar a resposta sozinha, comparar com uma referência, ou comparar duas respostas geradas (A vs B).
+
+Especialista: Isso. A terceira abordagem, a comparativa, é muito usada para gerar dados de preferência para alinhamento pós-treinamento.
+
+Curioso: E sobre os critérios que a gente pede? O livro mostra uma tabela com exemplos de **Critérios embutidos de AI judge** como *Groundedness*, *relevância*, *coerência*... Mas ele alerta que esses critérios não são padronizados entre ferramentas como Azure AI Studio e MLflow.
+
+Especialista: Essa falta de padronização é um ponto de atenção. O que o Azure chama de "relevância" pode ser avaliado de forma totalmente diferente pelo MLflow.
+
+Curioso: Falando em prompt, o que precisa ter no prompt do juiz? O capítulo lista três **Componentes do prompt do AI judge**: a tarefa, os critérios e o **Sistema de pontuação**.
+
+Especialista: Correto. E sobre a pontuação, o livro diz que LMs geralmente se saem melhor com **Classificação** (bom/ruim) do que com valores numéricos contínuos. E entre os numéricos, o discreto (tipo 1 a 5) é melhor que o contínuo.
+
+Curioso: Ah, então, se eu for usar nota de 1 a 5, é melhor eu dar exemplos de como é um 1, um 3 e um 5? Tipo, usar **Prompt com exemplos (few-shot)**?
+
+Especialista: Exatamente. Exemplos ajudam muito a calibrar o juiz.
+
+Curioso: Mas aí vem a parte que me assusta: as limitações. O capítulo fala de **Inconsistência de AI judge**. Se eu rodo o mesmo prompt duas vezes, posso ter notas diferentes?
+
+Especialista: Sim, por serem probabilísticos. O livro menciona que exemplos no prompt podem aumentar a consistência, mas alerta: alta consistência não garante alta precisão; o juiz pode estar consistentemente errado. E mais exemplos aumentam o custo de inferência.
+
+Curioso: E a **Ambiguidade de critérios em AI judge**? Se o MLflow usa 1 a 5 e o Ragas usa 0 ou 1 para "Faithfulness", como eu comparo?
+
+Especialista: Você não compara diretamente. É por isso que o livro enfatiza que você não deve confiar em um juiz se não souber o modelo e o prompt exatos que ele está usando, pois eles mudam.
+
+Curioso: Isso é um pesadelo para monitoramento de longo prazo! E tem o **Custo e latência de AI judge**. Se eu uso GPT-4 para gerar e GPT-4 para julgar, eu dobro o custo de API.
+
+Especialista: Sim, mas o custo ainda é muito menor que o humano. Para reduzir, você pode usar modelos juízes mais fracos ou fazer *spot-checking* (amostragem).
+
+Curioso: Falando em viés, o capítulo detalha alguns. O **Viés de auto-preferência (self-bias)**, onde o modelo favorece a própria resposta, e o **Viés de primeira posição (first-position bias)**, onde ele prefere o item A em uma comparação A vs B.
+
+Especialista: E o oposto do humano, que tem viés de recência. Além disso, tem o **Viés de verbosidade**, onde modelos mais antigos, como o GPT-3.5, preferiam respostas mais longas, mesmo que incorretas. O GPT-4 parece ser menos propenso a isso.
+
+Curioso: Então, se eu uso um juiz forte para julgar um modelo fraco, faz sentido. Mas o capítulo levanta a questão: um juiz mais fraco pode julgar um modelo mais forte?
+
+Especialista: Alguns argumentam que julgar é mais fácil que gerar. Mas a correlação com preferência humana é maior em juízes mais fortes. No entanto, o autor está animado com **Juízes especializados**, que são pequenos, mas treinados para um julgamento específico, podendo ser mais confiáveis que um juiz generalista.
+
+Curioso: E esses juízes especializados incluem os **Modelos de recompensa** usados em **RLHF**, certo? E ele cita o **BLEURT** como juiz baseado em referência, e modelos como **PandaLM** e **JudgeLM** como modelos de preferência.
+
+Especialista: Exato. O **BLEURT** dá uma pontuação de similaridade entre candidato e referência. O **PandaLM** e **JudgeLM** são exemplos de modelos de preferência que preveem qual resposta um humano escolheria.
+
+Curioso: Isso me leva à próxima grande seção: **Avaliação comparativa vs. Avaliação pontual (pointwise evaluation)**. A pontual é dar nota individual, e a comparativa é botar dois lado a lado e perguntar qual é melhor.
+
+Especialista: Sim. E para a comparativa, quando você tem muitos modelos, você usa **Algoritmos de ranqueamento** como **Elo**, **Bradley–Terry** ou **TrueSkill** para derivar um ranking a partir das vitórias e derrotas.
+
+Curioso: Mas aí vem o calcanhar de Aquiles: a **Assunção de transitividade**. Se A ganha de B, e B ganha de C, assumimos que A ganha de C. O livro diz que isso é questionável para preferência humana em IA.
+
+Especialista: É um desafio. E a **Coleta de sinais comparativos** via **crowdsourcing** tem problemas de **Qualidade do avaliador em crowdsourcing**, já que voluntários podem preferir o que soa melhor, não o que é correto.
+
+Curioso: E o fato de a **Avaliação em ambiente de trabalho vs. fora do ambiente de trabalho** ser diferente. Se o pessoal usa só **prompts simples vs. prompts difíceis**, o ranking não reflete o uso real.
+
+Especialista: O livro menciona que, para RAG, por exemplo, se o leaderboard público não suporta contexto externo, o ranking não serve para a **Avaliação de RAG em avaliação comparativa**.
+
+Curioso: E o que acontece depois que eu tenho um ranking comparativo? O capítulo fala da **Conversão de desempenho comparativo para desempenho absoluto**. Se B ganha de A 51% das vezes, isso significa que B é bom o suficiente?
+
+Especialista: Não necessariamente. Você precisa de outras formas de avaliação para saber se B é "bom o suficiente" para o seu caso de uso, pois o ganho de 1% no *win rate* pode ser enorme ou insignificante dependendo da aplicação e do **custo e latência**.
+
+Curioso: Falando em custo, o capítulo resume os **Critérios de avaliação de aplicações de IA** em quatro baldes: **capacidade específica de domínio**, **capacidade de geração**, **capacidade de seguir instruções**, e **custo e latência**.
+
+Especialista: E ele introduz o conceito de **Desenvolvimento orientado por avaliação (Evaluation-Driven Development)**, que é definir como você vai medir o sucesso *antes* de construir.
+
+Curioso: Para domínio específico, como matemática, ele cita a **Avaliação de capacidade específica de domínio** usando benchmarks, mas alerta que MCQs (múltipla escolha) são ótimos para conhecimento, mas ruins para geração.
+
+Especialista: Exato. Para **capacidade de geração**, métricas antigas como fluência e coerência perderam importância, mas **consistência factual** virou prioridade.
+
+Curioso: E a consistência factual tem a versão local (contra o contexto dado) e a global (contra o conhecimento aberto). Para a global, ele cita o **TruthfulQA** e técnicas como **SelfCheckGPT** e **SAFE** para verificação de fatos.
+
+Especialista: O **SAFE** usa busca para decompor e verificar fatos. E a verificação de fatos pode ser vista como **Textual entailment (Inferência de Linguagem Natural - NLI)**, onde você checa se a hipótese (a resposta) é inferida da premissa (o contexto).
+
+Curioso: E para **Avaliação de segurança**, ele lista toxicidade, vieses e discurso de ódio, citando benchmarks como **RealToxicityPrompts** e **BOLD**.
+
+Especialista: Sim. E para **Capacidade de seguir instruções**, ele detalha o **IFEval** (focado em formatos como JSON) e o **INFOBench** (que inclui restrições de conteúdo e estilo, como *roleplaying*).
+
+Curioso: Ah, o *roleplaying*! Ele diz que é difícil de automatizar, mas que o **RoleLLM** usa similaridade e juízes de IA para ranquear a emulação de persona.
+
+Especialista: Isso resume bem a parte de critérios. O capítulo termina focando em custo e latência, mencionando a **Otimização de Pareto** para balancear qualidade, tempo de resposta (**time to first token**, etc.) e custo, seja via API ou hospedagem própria.
+
+Curioso: Ufa! Jorge, esse capítulo foi um mergulho profundo em como medir o que é subjetivo. Saio daqui com a certeza de que avaliação é o gargalo, mas com ferramentas como AI Judge e avaliação comparativa para tentar domar o caos.
+
+Especialista: Foi um ótimo resumo, Liah. Cobrimos desde a matemática dos embeddings até a complexidade de ranquear modelos com Bradley-Terry. A mensagem final é que, embora a avaliação automática seja poderosa, ela deve ser sempre suplementada com métodos exatos ou humanos.
+
+Curioso: Perfeito! Então, pessoal, encerramos nossa análise deste capítulo do livro *AI_Engineering_Building_and_Deploying_AI_Systems*. No próximo episódio, vamos ver como aplicar tudo isso na prática, entrando no Capítulo 4! Até lá!
